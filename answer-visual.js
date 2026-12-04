@@ -67,7 +67,8 @@
       if (total) { const n = num(total[scoreT.score]); if (n) { value = n.v; max = n.max || (n.v <= 10 ? 10 : 100); } }
     }
     if (value === null) {
-      const m = clean(md).match(/(\d+(?:\.\d+)?)\s*\/\s*(100|10)\b/);
+      const all = [...clean(md).matchAll(/overall(?: rating| score)?\s*[:|–-]\s*(\d+(?:\.\d+)?)\s*\/\s*(100|10)\b/gi)];
+      const m = all.pop() || clean(md).match(/(\d+(?:\.\d+)?)\s*\/\s*(100|10)\b/);
       if (m) { value = +m[1]; max = +m[2]; }
     }
     return value === null ? null : {value, max, other, otherText};

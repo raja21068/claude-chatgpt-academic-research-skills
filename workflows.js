@@ -3,45 +3,45 @@ const github = (path, mode = "tree") => repo + "/" + mode + "/main/" + path.spli
 const release = (path) => ({label: "Download skill ZIP", url: github(path, "raw")});
 const stages = [
   {
-    id: "idea", title: "Turn a broad interest into a question you can test", nav: "Research idea", intro: "Turn a broad interest into a question you can answer with the data, time, and tools you have.",
+    id: "idea", title: "Generate ideas, score them, attack them, and loop", nav: "Research idea", intro: "Read your papers, generate ideas, score the best one, try to destroy it, then revise and score again until it passes or you kill it.",
     skill: "Idea Discovery V5",
     links: [{label:"Follow the worked idea lesson",url:"cases.html#idea-case"},release("1- idea generation/idea-discovery-v5.zip"), {label: "Read the setup instructions", url: github("1- idea generation/Instrucations.txt","blob")}],
-    inputs: ["A topic or practical problem", "Available data, time, and computing resources", "Optional seed papers or notes"],
-    steps: ["Unzip the skill and look for its SKILL.md and setup instructions. The repository’s documented corpus mode uses run.sh on your paper PDFs and produces SESSION.md.", "For a first brainstorming pass, open ChatGPT or Claude, attach the skill instructions and any seed papers or SESSION.md you have, then paste your prompt.", "Pick one question and save it with its hypothesis, smallest viable test, and biggest uncertainty."],
-    output: "One-page idea brief", check: "You can name a data source, a comparison, and a result that would challenge your hypothesis. The novelty claim stays provisional until Stage 2.",
+    inputs: ["3–10 papers on your topic", "Available data, time, and computing resources", "Web search turned on"],
+    steps: ["Attach your papers and the agent, then run prompt 1 (generate) and pick one idea.", "Run prompt 2 (score /100) and prompt 3 (novelty attack, novelty matrix, Reviewer #1).", "Run prompt 4 (revise or kill). Loop 2 → 3 → 4 until total is 80+, novelty 14+/20, no prior-work collision and no Fatal criticism."],
+    output: "Final idea brief with a topic-trend check", check: "The loop gate on the Prompts page passes, and you opened the closest competing paper yourself.",
     fields: ["Topic or problem", "Time, data and resource constraints"],
     example: ["Can a simple model predict next-day campus library visits?", "Four weeks; public daily counts if available; laptop only."],
     tasks: [
-      {name:"Generate testable ideas", body:"Propose three research questions. For each, give a testable hypothesis, plausible data source, simplest baseline, primary metric and one failure case. Compare feasibility and choose one to investigate. State which claims need literature verification."},
-      {name:"Score one idea", body:"Score the idea using these weights: importance 15, evidence for the gap 15, novelty 20, scientific insight 15, feasibility 10, impact 10, evaluation 10 and reproducibility 5. Give evidence and uncertainty for each score. End with the smallest decisive test."}
+      {name:"Generate testable ideas", body:"Extract problem, method, datasets, metrics, assumptions and limitations from the supplied papers, find research gaps, then propose three ideas, each with a hypothesis, technical novelty, expected improvement, failure cases and evaluation strategy."},
+      {name:"Score and attack one idea", body:"Score the idea with these weights: importance 15, evidence for the gap 15, novelty 20, scientific insight 15, feasibility 10, impact 10, evaluation 10 and reproducibility 5. Then find papers that make it not novel and list the top 10 reasons it could be rejected, each Fatal, Major or Minor."}
     ]
   },
   {
-    id: "literature", title: "Find out if anyone already did it", nav: "Literature search", intro: "Find the closest work, test your proposed contribution, and revise the question if the evidence calls for it.",
+    id: "literature", title: "Find two benchmark papers and learn from them", nav: "Benchmark paper", intro: "Find two recent, closely related papers from rank-1 journals with impact factor above 10, decide what to copy, learn and refine, then do a heavy literature review.",
     skill: "Paper Finder",
     links: [{label:"Open the Paper Finder guide",url:github("16-Paper-Finder-Search (Input 1 Paper + List of Your Favourite Journals )/paper-finder/paper-finder/README.md","blob")},{label:"Browse Paper Finder files",url:github("16-Paper-Finder-Search (Input 1 Paper + List of Your Favourite Journals )/paper-finder/paper-finder")}],
-    inputs: ["The idea brief from Stage 1", "Seed papers, DOIs, or preferred venues", "Access to a literature database or supplied PDFs"],
-    steps: ["Paste your selected idea into the prompt builder. Add any paper URLs or DOIs you already have.", "For a guided search, attach your seed papers and use a chat with web search enabled. For the Python route, follow Paper Finder’s guide to resolve venues and search OpenAlex.", "Open the closest sources yourself and verify what each paper actually did. Save the search log, shortlist, and novelty matrix."],
-    output: "Verified bibliography and novelty matrix", check: "Each comparison in the matrix points to a paper you checked. Record whether the idea should proceed, narrow, or change.",
-    fields: ["Selected idea or hypothesis", "Search scope, dates and preferred venues"],
-    example: ["Compare a simple next-day library attendance forecast against a same-weekday baseline.", "Search library footfall and building occupancy forecasting. Include older baseline studies."],
+    inputs: ["The final idea brief from Stage 1", "Seed papers or preferred journals", "Web search or a literature database"],
+    steps: ["Run the benchmark prompt and check each impact factor and rank on an official source.", "Download both papers and run the copy, learn and refine prompt.", "Run the literature review prompt and open the closest papers yourself."],
+    output: "Two benchmark papers, an upgrade plan and related work", check: "Both benchmarks are real, recent and close to your question, and unverified numbers are marked.",
+    fields: ["Final idea or draft", "Field and preferred journals"],
+    example: ["Next-day library attendance forecasting with calendar features.", "Forecasting and information systems journals; last 3 years."],
     tasks: [
-      {name:"Find and compare papers",body:"Generate search queries using synonyms for the mechanism, task and outcome. Search the available sources. For each close paper, report title, year, DOI or source URL, method, dataset, limitations and what was actually checked. Log databases, queries and dates. If browsing is unavailable, return a search plan and analyze only supplied papers."},
-      {name:"Challenge the novelty",body:"Look for papers using the same mechanism under other terms or in adjacent domains. Compare the 3–5 closest verified papers in a novelty matrix with evidence per cell. Identify the closest competitor and any rejection-level flaw. Recommend proceed, narrow, or change, and say what evidence would alter that decision."}
+      {name:"Find benchmark papers",body:"Find two recent papers closely related to my work, from rank-1 journals with impact factor above 10 and strong structure. Give links and the source of every impact factor. Say which condition is unmet if fewer than two qualify."},
+      {name:"Learn from the benchmarks",body:"From the supplied benchmark papers, list what to copy, what to learn and what to refine in my paper. Propose foundational changes that keep the idea and architecture intact. Never copy text, figures or data."}
     ]
   },
   {
-    id: "draft", title: "Write the paper before you have results", nav: "First manuscript draft", intro: "Write the research question and planned methods. Set up the tables and figures before you run the experiment.",
+    id: "draft", title: "Write the first draft in the benchmark's style", nav: "First manuscript draft", intro: "Combine your final idea, the benchmark paper and the writing agent into a first draft, then freeze the experiment plan.",
     skill: "Paper Writing Agent V2",
     links: [release("3- paper-writing/1.paper-writing-agent-V2.zip"),{label:"Open the paper-writing folder",url:github("3- paper-writing")}],
-    inputs: ["Revised idea and verified literature", "Planned dataset, baselines, split and metrics", "Optional venue template or writing sample"],
-    steps: ["Unzip the writing agent and attach its instruction file with your idea brief, bibliography, and methods plan.", "Ask for a manuscript skeleton with an introduction, related work, planned methods, and evaluation plan. Ask for table headers and figure captions or axes with blank result cells and empty plot areas.", "Save the draft and freeze a dated experiment plan. Keep anticipated outcomes explicitly labeled as hypotheses."],
-    output: "Manuscript skeleton and dated experiment plan", check: "Every Results table and plot is marked pending. The planned comparisons, metrics, and data split are explicit.",
-    fields: ["Research question and proposed method", "Venue, format and planned comparisons"],
-    example: ["Predict next-day attendance from lagged counts and weekday. Compare with the same weekday from the previous week.", "Markdown draft; chronological split; MAE and a residual plot."],
+    inputs: ["Final idea brief and upgrade plan", "The benchmark PDFs and verified bibliography", "Any results or review comments you already have"],
+    steps: ["Attach the writing agent and the benchmark paper, then ask for a blueprint.", "Run the formatting-style prompt to write the draft. Missing results stay marked pending.", "Turn the draft into a dated experiment and ablation plan."],
+    output: "First draft and dated experiment plan", check: "No benchmark text or figures were copied, and every missing result is marked pending.",
+    fields: ["Final idea and method", "Target format and planned comparisons"],
+    example: ["Predict next-day attendance from lagged counts and weekday. Compare with the same weekday from the previous week.", "Journal article in LaTeX; chronological split; MAE by day type."],
     tasks: [
-      {name:"Draft with empty tables and figures",body:"Create a manuscript skeleton with a working title, provisional abstract, introduction, related work, planned methods, evaluation plan, Results pending, and limitations. Use verified sources only. Give blank table cells and empty figure placeholders with labels, axes or captions. Include no invented observations, effect sizes, results claims or plots."},
-      {name:"Specify tables and figures",body:"List each planned table and figure, its research question, required data artifact, metric, units, uncertainty summary and proposed caption. Leave all quantitative values and plot areas empty. Flag missing evaluation details and save a dated experiment plan."}
+      {name:"Draft in the benchmark style",body:"Using the attached writing agent and benchmark paper, write a draft that follows the benchmark's structure, drafting conventions and figure and table design without copying its text, figures or data. Mark every missing result pending."},
+      {name:"Plan the experiments",body:"Convert the idea into a YAML experimental plan with datasets, model, baselines, training, metrics, ablations and expected outcomes labelled as hypotheses. Explain what each ablation proves."}
     ]
   },
   {
@@ -73,17 +73,30 @@ const stages = [
     ]
   },
   {
-    id: "review", title: "Find the weak points before a reviewer does", nav: "Review and revision", intro: "Get an evidence-based critique, fix major issues, and check whether each revision resolves the original concern.",
+    id: "review", title: "Get a deep referee review, then repeat in a new chat", nav: "Peer review", intro: "The most important step. One referee prompt with the Beihang Referee agent. After fixing the issues, run it again in a new temporary chat, as a different reviewer.",
     skill: "Beihang Referee",
-    links: [{label:"Follow the worked review lesson",url:"cases.html#review-case"},{label:"Try the practice walkthrough",url:"#how-to"},{label:"Open the Beihang Referee guide",url:github("20- Paper Review Agent/README.md","blob")},release("20- Paper Review Agent/Beihang-Referee.zip"),{label:"Read the teaching example",url:github("20- Paper Review Agent/Example/Example_Review_Report.md","blob")}],
-    inputs: ["Current manuscript PDF and relevant supplements", "Target venue or review focus", "For re-review, original report and revised manuscript"],
-    steps: ["Follow the practice walkthrough for the chat route. Attach your manuscript and review instructions, then paste the review prompt. For the full Python workflow, extract the ZIP and follow the Referee guide.", "Verify the report’s page or section anchors and prioritize issues that could change the conclusion.", "Revise the manuscript, then use the follow-up prompt with the original report and revised files. Save a response matrix and repeat until major concerns are resolved or explicitly acknowledged."],
-    output: "Referee report and revision-closure matrix", check: "Each major issue has a response, an evidence location, and a closure status. Check venue policies before sharing a confidential manuscript with an AI service.",
-    fields: ["Manuscript or revised files", "Target venue, review focus or previous concerns"],
+    links: [{label:"Follow the worked review lesson",url:"cases.html#review-case"},{label:"Try the practice walkthrough",url:"#how-to"},release("4- academic-paper-reviewer/beihang-referee-main.zip"),{label:"Read the review prompt",url:github("4- academic-paper-reviewer/Prompt.txt","blob")},{label:"Read the teaching example",url:github("20- Paper Review Agent/Example/Example_Review_Report.md","blob")}],
+    inputs: ["Current manuscript PDF and supplement", "Target journal or review focus", "The Beihang Referee zip"],
+    steps: ["Open a new temporary chat, attach the paper and the Beihang Referee zip, and run the referee prompt.", "Check the page anchors, then fix every issue in your manuscript.", "Run the same prompt in another new temporary chat. Repeat until the rating is 7.5+/10 with no critical issue."],
+    output: "Referee report with ratings and numbered issues", check: "A new-chat reviewer rates it 7.5 or higher with no critical issue open, and you checked the evidence locations. An AI rating is an opinion, not proof.",
+    fields: ["Manuscript or revised files", "Target journal, review focus or previous concerns"],
     example: ["manuscript.pdf and supplement.pdf", "Review methods, result traceability and scope of claims."],
     tasks: [
-      {name:"Run the first review",body:"Produce a field-aware referee report grounded in the supplied manuscript. Rank major and minor concerns. For each major concern provide a verified page or section anchor, why it matters, the minimum sufficient fix, and a closure test. Label any check you could not verify. End with the top revision priorities."},
-      {name:"Check the revisions",body:"For every original review concern, compare the revised manuscript and response. Create a matrix with issue ID, author action, evidence location, closure test and status (OPEN, PARTIAL or VERIFIED CLOSED). Explain what evidence remains missing and surface new issues introduced by the revision."}
+      {name:"Run a referee review",body:"Act as a senior peer reviewer. Critique journal fit, construct clarity, novelty, evidence, mechanism and testability with page anchors. Rate the paper out of 10 on 20 or more categories and give an overall rating and numbered issues."}
+    ]
+  },
+  {
+    id: "journal", title: "Choose the best home, fit the paper, then submit", nav: "Journal and submission", intro: "Screen 50 journals for the best fit rather than the most prestige, revise to the journal's aim and scope, audit the paper, and submit it yourself.",
+    skill: "Paper Finder",
+    links: [{label:"Browse Paper Finder files",url:github("16-Paper-Finder-Search (Input 1 Paper + List of Your Favourite Journals )/paper-finder/paper-finder")}],
+    inputs: ["The reviewed paper and supplement", "Your constraints: fees, speed, quartile", "The journal's aim, scope and author guidelines"],
+    steps: ["Screen 50 journals and pick one target and two backups; verify scope and fees on official pages.", "Revise once more to the journal's aim and scope, then run the pre-submission audit in a new chat.", "Prepare the cover letter and checklist. Submit yourself."],
+    output: "Journal choice and submission package", check: "Every journal fact is verified on an official page, and you pressed submit yourself.",
+    fields: ["Title and abstract", "Constraints: fees, speed, quartile"],
+    example: ["Event-aware next-day library visit forecasting.", "No publication fee; Q1 or Q2."],
+    tasks: [
+      {name:"Find the best-fit journal",body:"Screen 50 candidate journals for fit. Prefer the best home over prestige. Give scope match, similar recent papers, metrics with source and year, fees and desk-reject risk. Recommend one target and two backups."},
+      {name:"Fit the paper to the journal",body:"Revise title, abstract, framing and format to the journal's aim and scope without adding claims. List changes and unmet requirements."}
     ]
   }
 ];
