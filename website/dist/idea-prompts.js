@@ -3,7 +3,10 @@ const $ = (id) => document.getElementById(id);
 const topic = $("in-topic"), res = $("in-res");
 let level = "beginner";
 let stage = LEVEL_STAGES[0];
-const bValues = {}; // second box is per-stage
+const memory = window.ProjectMemory;
+const store = () => { try { return localStorage; } catch { return null; } };
+let project = memory.loadProject(store()); // what the student typed, saved and where they stopped
+const bValues = {...project.details}; // second box is per-stage
 
 const icon = (k) => `<svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[k] || ICONS.doc}</svg>`;
 const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -14,14 +17,34 @@ function fill(tpl) {
   return tpl.replaceAll("{A}", a).replaceAll("{B}", b).replaceAll("{HONEST}", HONEST);
 }
 
+// The finished prompt: the student's inputs plus the saved results this prompt should receive.
+const promptFor = (i) => memory.compose(fill(stage.steps[i].prompts[level]), stage, i, project, LEVEL_STAGES);
+
+function carriedNote(used) {
+  return used.length ? `<p class="ip-carried">✓ Includes your saved: ${used.map((u) => `${u.label} (${u.chars.toLocaleString("en-US")} characters)`).join(", ")}</p>` : "";
+}
+
+function save() {
+  const ok = memory.saveProject(store(), project);
+  if (!ok) $("project-msg").textContent = "Could not save in this browser. Download your project to keep it.";
+  return ok;
+}
+
+function markAt(i) {
+  project.pos[stage.id] = i;
+  project.last = {stage: stage.id, step: i};
+  save();
+  renderStatus();
+}
+
 function renderTabs() {
   $("stage-tabs").innerHTML = LEVEL_STAGES.map((s) =>
-    `<a href="#${s.id}" class="stage-tab"${s === stage ? ' aria-current="page"' : ""}>${s.nav}</a>`).join("");
+    `<a href="#${s.id}" class="stage-tab"${s === stage ? ' aria-current="page"' : ""}>${s.nav}${(project.results[s.id] || "").trim() ? ' <span class="tab-saved" title="Result saved">✓</span>' : ""}</a>`).join("");
 }
 
 function renderChain() {
   const n = LEVEL_STAGES.indexOf(stage) + 1;
-  $("chain-eyebrow").textContent = `Step ${n} of ${LEVEL_STAGES.length} · ${stage.steps.length > 1 ? `how the ${stage.steps.length} prompts connect` : "one prompt"} · agent: ${stage.skill}`;
+  $("chain-eyebrow").textContent = `Step ${n} of ${LEVEL_STAGES.length} · ${stage.steps.length > 1 ? `how the ${stage.steps.length} prompts connect` : "one prompt"} · ${stage.skill ? "agent: " + stage.skill : "no agent needed"}`;
   $("chain-title").textContent = stage.title;
   $("chain").style.setProperty("--n", stage.steps.length);
   $("chain").innerHTML = stage.steps.map((s, i) => `<li>
@@ -38,7 +61,7 @@ function renderInputs() {
 }
 
 // Beginner mode: one prompt at a time, big copy button, prompt text hidden.
-const beginnerPos = {};
+const beginnerPos = {...project.pos};
 function renderBeginner() {
   const cur = beginnerPos[stage.id] || 0;
   const next = LEVEL_STAGES[LEVEL_STAGES.indexOf(stage) + 1];
@@ -52,9 +75,11 @@ function renderBeginner() {
       return card;
     }
     const last = i === stage.steps.length - 1;
+    const ready = promptFor(i);
     card.className = "card ip-step ip-now";
     card.innerHTML = `
       <div class="ip-step-head"><span class="chain-num">${i + 1}</span><div><p class="eyebrow">Prompt ${i + 1} of ${stage.steps.length}</p><h3>${s.title}</h3></div></div>
+      ${carriedNote(ready.used)}
       <ol class="ip-howto">
         <li><button type="button" class="button primary ip-bigcopy" data-copy="p${i}">Copy prompt ${i + 1}</button><span class="hint" role="status"></span></li>
         <li>Paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a> or <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude ↗</a>${s.newChat ? " — in a <strong>new temporary chat</strong>" : i ? " — in the <strong>same chat</strong> as before" : ""}.${s.attachB ? ` ${s.attachB}` : ""}</li>
@@ -64,9 +89,9 @@ function renderBeginner() {
       ${s.example ? `<p class="ip-example-line"><button type="button" class="button secondary ip-example" data-file="${s.example.file}">${s.example.label} →</button></p>` : ""}
       ${s.sample ? `<details class="ip-sample"><summary>See a short sample answer</summary>${s.sample}</details>` : ""}
       <div class="ip-next-row">${last
-        ? `<strong>That's the last prompt for this step.</strong> ${next ? `<a class="button primary" href="#${next.id}">Go to ${next.nav} →</a>` : `<a class="button primary" href="./">Back to the workflow →</a>`}`
+        ? `<strong>That's the last prompt for this step. Save its result below.</strong> ${next ? `<a class="button primary" href="#${next.id}">Go to ${next.nav} →</a>` : `<a class="button primary" href="./">Back to the workflow →</a>`}`
         : `<button type="button" class="button primary" data-goto="${i + 1}">I have the answer → next prompt</button>`}</div>`;
-    card.querySelector("textarea").value = fill(s.prompts.beginner);
+    card.querySelector("textarea").value = ready.text;
     return card;
   }));
 }
@@ -75,10 +100,12 @@ function renderPrompts() {
   if (level === "beginner") return renderBeginner();
   $("prompt-steps").replaceChildren(...stage.steps.map((s, i) => {
     const card = document.createElement("article");
+    const ready = promptFor(i);
     card.className = "card ip-step";
     card.innerHTML = `
       <div class="ip-step-head"><span class="chain-num">${i + 1}</span><div><p class="eyebrow">Prompt ${i + 1} · ${level}</p><h3>${s.title}</h3></div></div>
       <p class="ip-attach"><strong>Attach:</strong> ${s.attach}</p>
+      ${carriedNote(ready.used)}
       <div class="ip-grid">
         <div class="ip-prompt">
           <label for="p${i}">Your prompt</label>
@@ -92,7 +119,7 @@ function renderPrompts() {
           ${s.example ? `<button type="button" class="button secondary ip-example" data-file="${s.example.file}">${s.example.label} →</button><p class="hint">${s.example.note}${level === "beginner" ? " Your answer will be shorter and simpler." : ""}</p>` : ""}
         </div>
       </div>`;
-    card.querySelector("textarea").value = fill(s.prompts[level]);
+    card.querySelector("textarea").value = ready.text;
     return card;
   }));
 }
@@ -150,6 +177,7 @@ function judgeGate(form) {
 }
 
 function openStep(i) {
+  markAt(i);
   if (level === "beginner") { beginnerPos[stage.id] = i; renderPrompts(); }
   $("prompt-steps").children[i]?.scrollIntoView({block: "start", behavior: "smooth"});
 }
@@ -164,10 +192,111 @@ $("gate").addEventListener("click", (e) => {
   openStep(i);
 });
 
-function renderAll() { renderTabs(); renderChain(); renderInputs(); renderPrompts(); renderGate(); renderNext(); }
+// ── Project memory: this step's result, where you stopped, one project file ──
+function renderMemory() {
+  const slot = memory.SLOTS[stage.id], places = memory.usedIn(stage.id, LEVEL_STAGES);
+  $("memory-label").textContent = slot.label;
+  $("memory-hint").textContent = slot.hint;
+  $("memory-used").textContent = places.length ? `Added automatically to: ${places.join("; ")}.` : "Kept in your project file.";
+  $("memory-text").value = project.results[stage.id] || "";
+  $("memory-msg").textContent = "";
+  renderCount();
+}
+
+function renderCount() {
+  const n = $("memory-text").value.trim().length;
+  $("memory-count").textContent = !n ? "Nothing saved for this step yet."
+    : `Saved: ${n.toLocaleString("en-US")} characters.${n > 20000 ? " That is long: keep only what a later step needs." : ""}`;
+}
+
+function setResult(text) {
+  memory.setResult(project, stage.id, text);
+  const ok = save();
+  renderCount();
+  renderTabs();
+  renderStatus();
+  return ok;
+}
+
+function renderStatus() {
+  const saved = LEVEL_STAGES.filter((s) => (project.results[s.id] || "").trim()).length;
+  const at = project.last && LEVEL_STAGES.find((s) => s.id === project.last.stage);
+  $("project-where").textContent = at
+    ? `You stopped at ${at.nav}, prompt ${project.last.step + 1}: ${at.steps[project.last.step].title}. Saved results: ${saved} of ${LEVEL_STAGES.length} steps.`
+    : "Nothing saved yet. What you type is saved in this browser only.";
+  $("project-go").hidden = !at;
+}
+
+$("memory-text").addEventListener("input", (e) => setResult(e.target.value));
+$("memory-from-paste").addEventListener("click", () => {
+  const text = $("paste-answer").value.trim();
+  if (!text) { $("paste-msg").textContent = "Paste an answer first."; return; }
+  if ((project.results[stage.id] || "").trim() && !confirm("Replace the result already saved for this step?")) return;
+  $("memory-text").value = text;
+  const ok = setResult(text);
+  renderPrompts();
+  $("paste-msg").textContent = ok ? `Saved as: ${memory.SLOTS[stage.id].label}.` : "Could not save in this browser.";
+});
+$("carry").checked = project.carry;
+$("carry").addEventListener("change", (e) => { project.carry = e.target.checked; save(); renderPrompts(); });
+
+$("project-go").addEventListener("click", () => {
+  const {stage: id, step} = project.last;
+  beginnerPos[id] = step;
+  if (stage.id !== id) { stage = LEVEL_STAGES.find((s) => s.id === id); history.replaceState(null, "", "#" + id); renderAll(); }
+  else renderPrompts();
+  $("prompt-steps").children[step]?.scrollIntoView({block: "start", behavior: "smooth"});
+});
+
+const reload = () => { history.replaceState(null, "", location.pathname); location.reload(); };
+
+$("project-download").addEventListener("click", () => {
+  const data = {...memory.snapshot(store(), LEVEL_STAGES), project, topic: topic.value, level};
+  const date = new Date().toLocaleDateString("en-CA");
+  const link = document.createElement("a");
+  link.href = URL.createObjectURL(new Blob([memory.exportFile(data, LEVEL_STAGES, date)], {type: "text/markdown"}));
+  link.download = `my-research-project-${date}.md`;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+  $("project-msg").textContent = `Downloaded ${link.download}.`;
+});
+$("project-open").addEventListener("click", () => $("project-file").click());
+$("project-file").addEventListener("change", async (e) => {
+  const file = e.target.files[0];
+  e.target.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 3_000_000) throw new Error("That file is too large to be a project file.");
+    const data = memory.importFile(await file.text(), LEVEL_STAGES);
+    if (memory.hasWork(memory.snapshot(store(), LEVEL_STAGES)) &&
+      !confirm("Replace the project saved in this browser with the one in this file? Download yours first if you want to keep it.")) return;
+    memory.restore(store(), data, LEVEL_STAGES);
+    reload();
+  } catch (error) {
+    $("project-msg").textContent = error.message || "Could not open that file.";
+  }
+});
+$("project-new").addEventListener("click", () => {
+  if (!confirm("Start a new project? This removes the saved topic, details, results and score rounds from this browser. Download your project first if you want to keep it.")) return;
+  try { memory.clear(store(), LEVEL_STAGES); reload(); }
+  catch { $("project-msg").textContent = "Could not clear the saved project in this browser."; }
+});
+
+// Another tab (for example the home page Copy buttons) changed the saved project.
+window.addEventListener("storage", (e) => {
+  if (e.key !== "level-prompts:project") return;
+  project = memory.loadProject(store());
+  Object.assign(beginnerPos, project.pos);
+  renderTabs(); renderPrompts(); renderStatus();
+  if (document.activeElement !== $("memory-text")) renderMemory();
+});
+
+function renderAll() { renderTabs(); renderChain(); renderInputs(); renderPrompts(); renderGate(); renderMemory(); renderStatus(); renderNext(); }
 
 function fromHash(initial) {
-  const found = LEVEL_STAGES.find((s) => s.id === location.hash.slice(1));
+  // Opened without a step in the address: continue where the student stopped.
+  const wanted = location.hash.slice(1) || (initial && project.last?.stage);
+  const found = LEVEL_STAGES.find((s) => s.id === wanted);
   if (found && found !== stage) { stage = found; renderAll(); if (!initial) $("chain-title").scrollIntoView({block: "center"}); }
   else if (initial) renderAll();
 }
@@ -179,7 +308,12 @@ document.querySelectorAll(".level").forEach((b) => b.addEventListener("click", (
   renderPrompts();
 }));
 topic.addEventListener("input", () => { try { localStorage.setItem("level-prompts:topic", topic.value); } catch {} renderPrompts(); });
-res.addEventListener("input", () => { bValues[stage.id] = res.value; renderPrompts(); });
+res.addEventListener("input", () => {
+  bValues[stage.id] = res.value;
+  if (res.value) project.details[stage.id] = res.value; else delete project.details[stage.id];
+  save();
+  renderPrompts();
+});
 $("fill-example").addEventListener("click", () => { topic.value = stage.exA; res.value = bValues[stage.id] = stage.exB; renderPrompts(); });
 window.addEventListener("hashchange", () => fromHash(false));
 
@@ -187,6 +321,7 @@ $("prompt-steps").addEventListener("click", async (e) => {
   const copy = e.target.closest("[data-copy]");
   if (copy) {
     const field = $(copy.dataset.copy), msg = copy.parentElement.querySelector("[role=status]");
+    markAt(+copy.dataset.copy.slice(1));
     try { await navigator.clipboard.writeText(field.value); msg.textContent = "Copied. Paste it into your chat."; }
     catch { field.focus(); field.select(); msg.textContent = "Selected. Press Ctrl+C to copy."; }
     return;
@@ -194,6 +329,7 @@ $("prompt-steps").addEventListener("click", async (e) => {
   const go = e.target.closest("[data-goto]");
   if (go) {
     beginnerPos[stage.id] = +go.dataset.goto;
+    markAt(+go.dataset.goto);
     renderPrompts();
     $("prompt-steps").querySelector(".ip-now")?.scrollIntoView({block: "start", behavior: "smooth"});
     return;

@@ -33,3 +33,13 @@ git subtree push --prefix website/dist origin gh-pages
 ```
 
 GitHub usually updates the page within a minute or two.
+
+## Project memory
+
+The Prompts page saves the topic, the details box, the place you stopped and one result per step in the browser
+(`dist/project-memory.js`). Saved results are added to later prompts; peer review and other new-chat prompts never
+receive them. "Download my project" writes one Markdown file that can be opened again.
+
+Test the logic from this folder:
+
+    node --test tests/project-memory.test.js

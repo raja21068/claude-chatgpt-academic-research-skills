@@ -7,11 +7,12 @@
 <title>Prompts by Level</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="guide.css">
-<link rel="stylesheet" href="idea-prompts.css?v=13">
+<link rel="stylesheet" href="idea-prompts.css?v=14">
 <script src="user-prompts.js?v=1" defer></script>
-<script src="level-prompts-data.js?v=14" defer></script>
+<script src="level-prompts-data.js?v=16" defer></script>
+<script src="project-memory.js?v=1" defer></script>
 <script src="answer-visual.js?v=12" defer></script>
-<script src="idea-prompts.js?v=15" defer></script>
+<script src="idea-prompts.js?v=17" defer></script>
 <meta name="theme-color" content="#245441">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245441'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='%23e1f3d8' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -75,12 +76,20 @@
   <!-- Inputs -->
   <section class="card" aria-labelledby="inputs-title">
     <h2 id="inputs-title">Your project</h2>
-    <p class="ip-note">Type it once. It is added to every prompt for you. Not sure yet? Leave it empty or use the sample.</p>
+    <p class="ip-note">Type it once. It is added to every prompt for you, and saved in this browser. Not sure yet? Leave it empty or use the sample.</p>
     <div class="ip-fields">
       <div><label for="in-topic">Your topic or idea</label><textarea id="in-topic" rows="3"></textarea></div>
       <div><label for="in-res" id="in-res-label">Details</label><textarea id="in-res" rows="3"></textarea></div>
     </div>
     <button type="button" class="button secondary" id="fill-example">Fill with a sample project</button>
+
+    <div class="ip-project">
+      <h3>Project memory</h3>
+      <p class="ip-where"><span id="project-where"></span> <button type="button" class="button primary" id="project-go" hidden>Go there</button></p>
+      <label class="gate-check"><input type="checkbox" id="carry" checked> Add my saved results to later prompts</label>
+      <div class="prompt-actions"><button type="button" class="button secondary" id="project-download">Download my project</button><button type="button" class="button secondary" id="project-open">Open a project file</button><button type="button" class="button secondary" id="project-new">Start a new project</button><input type="file" id="project-file" accept=".md,.txt" hidden></div>
+      <p class="hint" id="project-msg" role="status"></p>
+    </div>
   </section>
 
   <!-- The prompts -->
@@ -94,12 +103,20 @@
 
   <section id="gate" class="card ip-gate" aria-labelledby="gate-title" hidden></section>
 
+  <section class="card ip-memory" aria-labelledby="memory-title">
+    <h2 id="memory-title">Save this step's result</h2>
+    <p class="ip-note"><label for="memory-text"><strong id="memory-label"></strong></label> <span id="memory-hint"></span></p>
+    <textarea id="memory-text" rows="7" placeholder="Paste what you want to keep from this step…"></textarea>
+    <p class="hint"><span id="memory-count" role="status"></span> <span id="memory-used"></span></p>
+    <p class="hint" id="memory-msg" role="status"></p>
+  </section>
+
   <section class="card ip-paste" aria-labelledby="paste-title">
     <h2 id="paste-title">Check the answer you got</h2>
     <p class="ip-note">Paste the AI's whole answer here (use the chat's copy button). You'll see its score, its weak points, and a quick check of whether you can trust it. Nothing leaves your browser.</p>
     <label for="paste-answer" class="visually-hidden">Paste the AI answer</label>
     <textarea id="paste-answer" rows="6" placeholder="Paste the full answer from ChatGPT or Claude here…"></textarea>
-    <div class="prompt-actions"><button type="button" class="button primary" id="paste-go">Show it visually</button><button type="button" class="button secondary" id="paste-sample">Try with a sample answer</button><span class="hint" id="paste-msg" role="status"></span></div>
+    <div class="prompt-actions"><button type="button" class="button primary" id="paste-go">Show it visually</button><button type="button" class="button secondary" id="paste-sample">Try with a sample answer</button><button type="button" class="button secondary" id="memory-from-paste">Save as this step's result</button><span class="hint" id="paste-msg" role="status"></span></div>
 
     <div class="rounds" id="rounds-box">
       <h3>Your score over rounds</h3>
