@@ -133,7 +133,7 @@ If the verdict is PASS, finish with a FINAL IDEA BRIEF:
     id: "literature", nav: "2 · Benchmark paper", title: "Find 2 benchmark papers → Learn → Review the literature",
     skill: "Paper Finder",
     bLabel: "Your field and journals you like",
-    aHolder: "Paste your Final Idea Brief from step 1",
+    aHolder: "Your topic (a saved idea brief is added automatically)",
     bHolder: "e.g. medical image analysis; journals I read; open access preferred",
     exA: "Do academic-calendar features (exams, holidays) improve next-day library visit forecasts over a same-weekday baseline?",
     exB: "Forecasting and information systems journals; last 3 years",
@@ -187,7 +187,7 @@ Field and journals: {B}
     id: "draft", nav: "3 · First draft", title: "Final idea + benchmark paper + writing agent → first draft",
     skill: "Paper Writing Agent V2",
     bLabel: "Target format (template, length)",
-    aHolder: "Paste your Final Idea Brief (and the change plan from step 2)",
+    aHolder: "Your topic (saved results from steps 1 and 2 are added automatically)",
     bHolder: "e.g. Elsevier LaTeX template; about 15 pages + supplement",
     exA: "Event-aware library visit forecasting: same-weekday baseline vs lag model vs lag + calendar model; MAE per day type",
     exB: "Journal article, LaTeX, about 15 pages + supplement",
@@ -241,7 +241,7 @@ Add today's date, the data split, random seeds, the statistical test, and what r
     id: "code", nav: "4 · Code", title: "Generate code → Debug → Audit",
     skill: "Research Code Agent V5",
     bLabel: "Language, environment and data",
-    aHolder: "Paste the experiment plan (YAML) from step 3",
+    aHolder: "Your topic (a saved experiment plan is added automatically)",
     bHolder: "e.g. Python 3.11, one GPU, data/ folder with train and test files",
     exA: "Compare same-weekday baseline, lag model and lag + calendar model on a chronological split; MAE per day type",
     exB: "Python 3.11, pandas + scikit-learn, laptop, data/visits.csv, data/calendar.csv",
@@ -294,7 +294,7 @@ Report only checks you actually ran.`,
   // ───────────────────────── 5. RESULTS ─────────────────────────
   {
     id: "results", nav: "5 · Results", title: "Tables & figures → Interpret → Check numbers",
-    skill: "Paper Writing Agent V2",
+    skill: "",
     bLabel: "Result files and run IDs",
     aHolder: "Short description of the paper (or paste the draft abstract)",
     bHolder: "e.g. runs/2026-11-10_a1/metrics.csv, predictions.csv, config.yaml",
@@ -378,7 +378,7 @@ Evaluate and rate this paper out of 10 on 20+ categories. End with one overall r
   // ───────────────────────── 7. JOURNAL & SUBMIT ─────────────────────────
   {
     id: "journal", nav: "7 · Journal & submit", title: "Pick the best home → Fit the paper → Audit → Submit",
-    skill: "Paper Finder",
+    skill: "",
     bLabel: "Constraints (open access fee, speed, quartile)",
     aHolder: "Paste your title and abstract (attach the paper)",
     bHolder: "e.g. no publication fee; decision within 4 months; Q1 or Q2",
@@ -387,7 +387,7 @@ Evaluate and rate this paper out of 10 on 20+ categories. End with one overall r
     loop: "The audit says a problem cannot be fixed by writing? Go back to step 6 or 4. Submit only when the paper is strong and you have checked it yourself. You press submit, not the AI.",
     steps: [
       step("Find the best-fit journal", "search", "You get: 50 screened, 1 + 2 backups", "Aim for the best home for the paper, not the most prestigious name.",
-        "Your final paper, and your journal list if you have one (Paper Finder skill). Turn on web search.",
+        "Your final paper, and your journal list if you have one. Turn on web search.",
         "Attach your paper and turn on web search.",
         levels(`Paper: {A}
 Constraints: {B}

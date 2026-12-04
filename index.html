@@ -9,14 +9,15 @@
 <link rel="stylesheet" href="guide.css">
 <link rel="stylesheet" href="flow.css?v=31">
 <link rel="stylesheet" href="answer-visual.css?v=1">
-<script src="workflows.js?v=4" defer></script>
+<script src="workflows.js?v=5" defer></script>
 <script src="user-prompts.js?v=1" defer></script>
-<script src="level-prompts-data.js?v=14" defer></script>
-<script src="steps-actions.js?v=2" defer></script>
+<script src="level-prompts-data.js?v=16" defer></script>
+<script src="project-memory.js?v=1" defer></script>
+<script src="steps-actions.js?v=3" defer></script>
 <script src="answer-visual.js?v=12" defer></script>
 <script src="home.js?v=1" defer></script>
 <script src="hero-video.js?v=2" defer></script>
-<script src="app.js?v=5" defer></script>
+<script src="app.js?v=6" defer></script>
 <script src="walkthrough.js?v=2" defer></script>
 <meta name="theme-color" content="#245441">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245441'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='%23e1f3d8' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
@@ -92,7 +93,7 @@
   <section id="how-it-works" class="flow card" aria-labelledby="flow-title">
     <p class="eyebrow">How it works</p>
     <h2 id="flow-title">Seven steps, two loops</h2>
-    <p class="sm-help">Press <strong>Copy</strong> to copy a ready prompt. Press <strong>Download agent</strong> to get the skill file for that step. Prompts use the level you chose on the Prompts page (beginner by default).</p>
+    <p class="sm-help">Press <strong>Copy</strong> to copy a ready prompt. Press <strong>Download agent</strong> to get the skill file for a step; Results and Journal &amp; submit need none. Prompts use the level you chose on the Prompts page (beginner by default).</p>
     
     <figure class="sysmap">
     <ol class="sm-grid" aria-label="System overview: seven steps with two scoring loops">
@@ -127,10 +128,10 @@
       </div></li>
       <li class="sm-cell sm-g5"><div class="flow-step sm-group" data-stage="results">
         <span class="flow-num">5</span>
-        <strong><a class="sm-title" href="#results">Results</a></strong><span class="sm-skill">Paper Writing Agent V2</span>
+        <strong><a class="sm-title" href="#results">Results</a></strong><span class="sm-skill">Prompts only</span>
         <ol class="sm-prompts" aria-label="Prompts for Results"><li><span>1</span><em>Tables &amp; figures</em><button type="button" class="sm-copy" data-stage="results" data-i="0" aria-label="Copy prompt 1: Make tables &amp; figures"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><b>Copy</b></button></li><li><span>2</span><em>Interpret &amp; write</em><button type="button" class="sm-copy" data-stage="results" data-i="1" aria-label="Copy prompt 2: Interpret and write results"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><b>Copy</b></button></li><li><span>3</span><em>Check every number</em><button type="button" class="sm-copy" data-stage="results" data-i="2" aria-label="Copy prompt 3: Check every number"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><b>Copy</b></button></li></ol>
         <span class="flow-out">You get: Paper with traced numbers</span>
-        <div class="sm-actions"><a class="sm-dl" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/3-%20paper-writing/1.paper-writing-agent-V2.zip" rel="noopener" title="1.paper-writing-agent-V2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Download agent (.zip)</span><small>0.06 MB</small></a><a class="sm-open" href="#results">Open step →</a></div>
+        <div class="sm-actions"><a class="sm-open" href="#results">Open step →</a></div>
       </div></li>
       <li class="sm-cell sm-g6"><div class="flow-step sm-group" data-stage="review">
         <span class="flow-num">6</span>
@@ -141,10 +142,10 @@
       </div></li>
       <li class="sm-cell sm-g7"><div class="flow-step sm-group" data-stage="journal">
         <span class="flow-num">7</span>
-        <strong><a class="sm-title" href="#journal">Journal &amp; submit</a></strong><span class="sm-skill">Paper Finder</span>
+        <strong><a class="sm-title" href="#journal">Journal &amp; submit</a></strong><span class="sm-skill">Prompts only</span>
         <ol class="sm-prompts" aria-label="Prompts for Journal &amp; submit"><li><span>1</span><em>Find best-fit journal</em><button type="button" class="sm-copy" data-stage="journal" data-i="0" aria-label="Copy prompt 1: Find the best-fit journal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><b>Copy</b></button></li><li><span>2</span><em>Fit aim &amp; scope</em><button type="button" class="sm-copy" data-stage="journal" data-i="1" aria-label="Copy prompt 2: Fit the paper to the journal"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><b>Copy</b></button></li><li><span>3</span><em>Pre-submission audit</em><button type="button" class="sm-copy" data-stage="journal" data-i="2" aria-label="Copy prompt 3: Pre-submission audit"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><b>Copy</b></button></li><li><span>4</span><em>Submission package</em><button type="button" class="sm-copy" data-stage="journal" data-i="3" aria-label="Copy prompt 4: Submission package"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg><b>Copy</b></button></li></ol>
         <span class="flow-out">You get: Package you submit</span>
-        <div class="sm-actions"><a class="sm-dl" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/16-Paper-Finder-Search%20(Input%201%20Paper%20%2B%20List%20of%20Your%20Favourite%20Journals%20)/paper-finder.zip" rel="noopener" title="paper-finder.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Download agent (.zip)</span><small>0.02 MB</small></a><a class="sm-open" href="#journal">Open step →</a></div>
+        <div class="sm-actions"><a class="sm-open" href="#journal">Open step →</a></div>
       </div></li>
       <li class="sm-cell sm-out"><div class="sm-end sm-end-out"><strong>Output</strong><span>submission-ready paper, code, figures</span></div></li>
       <li class="sm-note sm-loop1" aria-hidden="false">↺ <b>Idea loop:</b> score → attack → revise until it passes, or kill it.</li>
@@ -168,9 +169,9 @@
         <tr><th scope="row"><a href="idea-prompts.html#literature">2 · Benchmark paper</a></th><td>Paper Finder</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/16-Paper-Finder-Search%20(Input%201%20Paper%20%2B%20List%20of%20Your%20Favourite%20Journals%20)/paper-finder.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#literature">Get prompts</a></td></tr>
         <tr><th scope="row"><a href="idea-prompts.html#draft">3 · First draft</a></th><td>Paper Writing Agent V2</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/3-%20paper-writing/1.paper-writing-agent-V2.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#draft">Get prompts</a></td></tr>
         <tr><th scope="row"><a href="idea-prompts.html#code">4 · Code</a></th><td>Research Code Agent V5</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/2-%20code%20generation/research-code-agent-v5.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#code">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#results">5 · Results</a></th><td>Paper Writing Agent V2</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/3-%20paper-writing/1.paper-writing-agent-V2.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#results">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#results">5 · Results</a></th><td>No agent needed</td><td>—</td><td><a class="button secondary tiny" href="idea-prompts.html#results">Get prompts</a></td></tr>
         <tr><th scope="row"><a href="idea-prompts.html#review">6 · Peer review</a></th><td>Beihang Referee</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/4-%20academic-paper-reviewer/beihang-referee-main.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#review">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#journal">7 · Journal &amp; submit</a></th><td>Paper Finder</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/16-Paper-Finder-Search%20(Input%201%20Paper%20%2B%20List%20of%20Your%20Favourite%20Journals%20)/paper-finder.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#journal">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#journal">7 · Journal &amp; submit</a></th><td>No agent needed</td><td>—</td><td><a class="button secondary tiny" href="idea-prompts.html#journal">Get prompts</a></td></tr>
         </tbody>
       </table>
     </div>

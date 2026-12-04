@@ -20,12 +20,12 @@ function element(tag, text, className) {
 function templateText([, , title, skill, inputs, task, output]) {
   return [
     "Goal: " + title.replace(/^Phase \d+ · /, ""),
-    "Skill: Use the attached " + skill + " instructions when available.",
+    skill && "Skill: Use the attached " + skill + " instructions when available.",
     "Task: " + task,
     "Background: [describe your project and list any supplied files or source links]. Prepare: " + inputs,
     "Output: " + output,
     "State which sources, files, or checks you could not verify. Label assumptions and use only supplied or verified evidence."
-  ].join("\n\n");
+  ].filter(Boolean).join("\n\n");
 }
 
 async function copyPrompt(value, button, details) {
@@ -51,7 +51,7 @@ function promptCard(entry, openId) {
   const categoryLabel = element("p", promptCategories[category], "eyebrow");
   const heading = element("h2", title);
   heading.id = id + "-title";
-  const skillLabel = element("p", skill, "prompt-skill");
+  const skillLabel = element("p", skill || "No agent needed", "prompt-skill");
   const materials = element("p", "Bring " + inputs.charAt(0).toLowerCase() + inputs.slice(1));
   const deliverable = element("p", "Save " + output.charAt(0).toLowerCase() + output.slice(1));
   const details = element("details", "", "prompt-preview");

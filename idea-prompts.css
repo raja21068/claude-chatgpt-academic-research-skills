@@ -217,3 +217,13 @@
 
 /* a stage with a single prompt keeps a compact card */
 .chain li:only-child{width:100%;max-width:340px;justify-self:center}
+/* project memory */
+.ip-project{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.ip-project h3{font-size:1rem;margin:0 0 6px}
+.ip-project .gate-check{display:flex;align-items:center;gap:8px;font-size:.88rem;margin:8px 0 12px}
+.ip-where{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font-size:.9rem;color:#3f5748;margin:0}
+.ip-where [hidden]{display:none}
+.ip-memory textarea{width:100%;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:#f7faf5}
+.ip-memory .hint{margin:8px 0 0}
+.ip-carried{font-size:.83rem;font-weight:700;color:var(--dark);background:var(--mint);border-radius:8px;padding:7px 11px;margin:10px 0}
+.tab-saved{font-weight:800}

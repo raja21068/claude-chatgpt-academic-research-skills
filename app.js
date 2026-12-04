@@ -56,7 +56,7 @@ function renderLesson(stage) {
     <h2 id="lesson-title">${stage.title}</h2>
     <p class="intro">${stage.intro}</p>
     <p class="lesson-get"><strong>You'll get:</strong> ${stage.output}</p>
-    <div class="skill"><strong>${stage.skill}</strong>${skillLinks}</div>
+    <div class="skill"><strong>${stage.skill || "No agent needed"}</strong>${skillLinks}</div>
     <p class="level-link"><a class="button primary" href="idea-prompts.html#${stage.id}">Get ready prompts for this step →</a></p>
     <div class="lesson-columns">
       <div><h3>What you need</h3><ul>${stage.inputs.map((item) => "<li>" + item + "</li>").join("")}</ul></div>
@@ -123,7 +123,7 @@ function buildPrompt() {
   }).join("\n");
   const parts = [
     "Goal: " + stage.title + ".",
-    "Skill: Use the " + stage.skill + " instructions if provided. Ask for critical missing materials before making claims that depend on them.",
+    (stage.skill ? "Skill: Use the " + stage.skill + " instructions if provided. " : "") + "Ask for critical missing materials before making claims that depend on them.",
     "Task: " + stage.tasks[Number(task.value)].name + ". " + stage.tasks[Number(task.value)].body,
     "Background\n" + context,
     valid.length ? "Reference links\n" + valid.map((link) => "- " + link).join("\n") : "",
