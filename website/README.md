@@ -2,18 +2,18 @@
 
 Live site: **https://raja21068.github.io/claude-chatgpt-academic-research-skills/**
 
-A static website (plain HTML, CSS and JavaScript, no build step) that guides students through six research steps with ChatGPT or Claude: idea, literature, first draft, code, results, review.
+A static website (plain HTML, CSS and JavaScript, no build step) that guides students through seven research steps with ChatGPT or Claude: idea (generate, score, attack, loop), benchmark paper, first draft, code, results, peer review (loop), journal and submission.
 
 ## Pages
 
 | File | What it is |
 |---|---|
-| `dist/index.html` | Home: "How it works" diagram, the six steps, and a 5-minute practice review |
-| `dist/idea-prompts.html` | Prompts for every step in Beginner / Researcher / Expert versions, sample answers, answer check and score-over-rounds chart |
+| `dist/index.html` | Home: "How it works" diagram, the seven steps, and a 5-minute practice review |
+| `dist/idea-prompts.html` | Prompts for every step in Beginner / Researcher / Expert versions, loop gates for Idea and Peer review, sample answers, answer check and score-over-rounds chart |
 | `dist/cases.html` | Two worked examples told as 6-card picture stories |
 | `dist/prompts.html` | All prompt templates (for advanced users) |
 
-Prompt text lives in `dist/level-prompts-data.js`. Sample answers live in `dist/demo/sample-*.md` and are made up to show the format.
+Stages and level wording live in `dist/level-prompts-data.js`. The author's own prompts are copied verbatim into `dist/user-prompts.js`; edit them there. Sample answers live in `dist/demo/sample-*.md` and are made up to show the format.
 
 ## Run it locally
 

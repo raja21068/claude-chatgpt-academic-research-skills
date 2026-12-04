@@ -7,10 +7,11 @@
 <title>Prompts by Level</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="guide.css">
-<link rel="stylesheet" href="idea-prompts.css?v=11">
-<script src="level-prompts-data.js?v=12" defer></script>
-<script src="answer-visual.js?v=11" defer></script>
-<script src="idea-prompts.js?v=12" defer></script>
+<link rel="stylesheet" href="idea-prompts.css?v=13">
+<script src="user-prompts.js?v=1" defer></script>
+<script src="level-prompts-data.js?v=14" defer></script>
+<script src="answer-visual.js?v=12" defer></script>
+<script src="idea-prompts.js?v=15" defer></script>
 <meta name="theme-color" content="#245441">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23245441'/%3E%3Cpath d='M8 11h16M8 16h16M8 21h10' stroke='%23e1f3d8' stroke-width='2.4' stroke-linecap='round' fill='none'/%3E%3C/svg%3E">
 <meta property="og:type" content="website">
@@ -41,9 +42,9 @@
     <div id="stage-tabs" class="stage-tabs"></div>
   </nav>
 
-  <!-- The 3-prompt chain for this stage -->
+  <!-- The prompt chain for this stage -->
   <section class="card ip-chain" aria-labelledby="chain-title">
-    <p class="eyebrow" id="chain-eyebrow">How the three prompts connect</p>
+    <p class="eyebrow" id="chain-eyebrow">How the prompts connect</p>
     <h2 id="chain-title"></h2>
     <ol class="chain" id="chain"></ol>
     <p class="chain-loop"><span aria-hidden="true">↺</span><b id="chain-loop"></b></p>
@@ -86,10 +87,12 @@
   <section aria-labelledby="prompts-title">
     <div class="ip-section-head">
       <h2 id="prompts-title">Copy the prompts into ChatGPT or Claude</h2>
-      <p class="ip-note">Run them in the <strong>same chat</strong>, one after another, so the AI remembers your work. Attach the files each prompt lists.</p>
+      <p class="ip-note">Run them in the <strong>same chat</strong>, one after another, so the AI remembers your work, unless a prompt asks for a new chat. Attach the files each prompt lists.</p>
     </div>
     <div id="prompt-steps" class="ip-steps"></div>
   </section>
+
+  <section id="gate" class="card ip-gate" aria-labelledby="gate-title" hidden></section>
 
   <section class="card ip-paste" aria-labelledby="paste-title">
     <h2 id="paste-title">Check the answer you got</h2>

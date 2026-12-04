@@ -1,4 +1,4 @@
-// Prompts by level: pick a research step (6) and a level (3); each step has 3 prompts.
+// Prompts by level: pick a research step and a level (3). Stages with a `gate` also get a loop check.
 const $ = (id) => document.getElementById(id);
 const topic = $("in-topic"), res = $("in-res");
 let level = "beginner";
@@ -11,7 +11,7 @@ const escHtml = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 function fill(tpl) {
   const a = topic.value.trim() || "[describe your topic or idea]";
   const b = res.value.trim() || "[" + stage.bLabel.toLowerCase() + "]";
-  return tpl.replaceAll("{A}", a).replaceAll("{B}", b).replaceAll("{HONEST}", HONEST).replaceAll("{SCORE}", SCORE_TABLE);
+  return tpl.replaceAll("{A}", a).replaceAll("{B}", b).replaceAll("{HONEST}", HONEST);
 }
 
 function renderTabs() {
@@ -21,8 +21,9 @@ function renderTabs() {
 
 function renderChain() {
   const n = LEVEL_STAGES.indexOf(stage) + 1;
-  $("chain-eyebrow").textContent = `Step ${n} of 6 · how the three prompts connect`;
+  $("chain-eyebrow").textContent = `Step ${n} of ${LEVEL_STAGES.length} · ${stage.steps.length > 1 ? `how the ${stage.steps.length} prompts connect` : "one prompt"} · agent: ${stage.skill}`;
   $("chain-title").textContent = stage.title;
+  $("chain").style.setProperty("--n", stage.steps.length);
   $("chain").innerHTML = stage.steps.map((s, i) => `<li>
       <span class="chain-num">${i + 1}</span>${icon(s.icon)}
       <strong>${s.title}</strong><span>${s.line}</span><em>${s.chip}</em></li>`).join("");
@@ -56,7 +57,7 @@ function renderBeginner() {
       <div class="ip-step-head"><span class="chain-num">${i + 1}</span><div><p class="eyebrow">Prompt ${i + 1} of ${stage.steps.length}</p><h3>${s.title}</h3></div></div>
       <ol class="ip-howto">
         <li><button type="button" class="button primary ip-bigcopy" data-copy="p${i}">Copy prompt ${i + 1}</button><span class="hint" role="status"></span></li>
-        <li>Paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a> or <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude ↗</a>${i ? " — in the <strong>same chat</strong> as before" : ""}.${s.attachB ? ` ${s.attachB}` : ""}</li>
+        <li>Paste it into <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer">ChatGPT ↗</a> or <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer">Claude ↗</a>${s.newChat ? " — in a <strong>new temporary chat</strong>" : i ? " — in the <strong>same chat</strong> as before" : ""}.${s.attachB ? ` ${s.attachB}` : ""}</li>
         <li>Wait for the answer. You should get: ${s.get.beginner.join(" · ")}.</li>
       </ol>
       <details class="ip-show"><summary>Show the prompt text</summary><textarea id="p${i}" readonly rows="12" spellcheck="false"></textarea></details>
@@ -104,7 +105,66 @@ function renderNext() {
     (next ? `<a class="button primary" href="#${next.id}">Next: ${next.nav} →</a>` : `<a class="button primary" href="./">Back to the workflow →</a>`);
 }
 
-function renderAll() { renderTabs(); renderChain(); renderInputs(); renderPrompts(); renderNext(); }
+// ── Loop gate: is this round good enough, or go round again? ──
+const LOOP_KEY = "level-prompts:loop:";
+const loopMem = {};
+function loopRound(set) {
+  if (set !== undefined) { loopMem[stage.id] = set; try { localStorage.setItem(LOOP_KEY + stage.id, set); } catch {} }
+  if (loopMem[stage.id]) return loopMem[stage.id];
+  try { return Math.max(1, +localStorage.getItem(LOOP_KEY + stage.id) || 1); } catch { return 1; }
+}
+
+function renderGate() {
+  const box = $("gate"), g = stage.gate;
+  box.hidden = !g;
+  if (!g) { box.innerHTML = ""; return; }
+  box.innerHTML = `<p class="eyebrow">Loop · round <b id="gate-round">${loopRound()}</b></p>
+    <h2 id="gate-title">${g.title}</h2><p class="ip-note">${g.intro}</p>
+    <form id="gate-form" class="gate-form" novalidate>
+      ${g.fields.map((f) => `<label>${f.label}<input type="number" name="${f.id}" min="0" max="${f.max}" step="any" inputmode="decimal"></label>`).join("")}
+      ${g.check ? `<label class="gate-check"><input type="checkbox" name="check"> ${g.check}</label>` : ""}
+      <div class="prompt-actions"><button type="submit" class="button primary">Check the gate</button><button type="button" class="button secondary" data-gate-reset>Back to round 1</button></div>
+    </form>
+    <div id="gate-result" class="gate-result" role="status"></div>`;
+}
+
+function judgeGate(form) {
+  const g = stage.gate, out = $("gate-result"), v = {check: !!form.elements.check?.checked};
+  for (const f of g.fields) {
+    const raw = form.elements[f.id].value.trim(), n = Number(raw);
+    if (!raw || !Number.isFinite(n) || n < 0 || n > f.max) {
+      out.className = "gate-result is-ask";
+      out.textContent = `Enter “${f.label}” as a number from 0 to ${f.max}.`;
+      return;
+    }
+    v[f.id] = n;
+  }
+  const pass = g.pass(v), idx = stage.steps, next = LEVEL_STAGES[LEVEL_STAGES.indexOf(stage) + 1];
+  const open = (i, label, extra) => `<button type="button" class="button ${extra && g.finalStep !== undefined ? "secondary" : "primary"}" data-open-step="${i}"${extra || ""}>${label}</button>`;
+  let actions = "";
+  if (g.finalStep !== undefined) actions += open(g.finalStep, `Open prompt ${g.finalStep + 1}: ${idx[g.finalStep].title}`);
+  else if (pass && next) actions += `<a class="button primary" href="#${next.id}">Go to ${next.nav} →</a>`;
+  if (!pass) actions += open(g.loopTo, `Start round ${loopRound() + 1} at prompt ${g.loopTo + 1}`, " data-new-round");
+  out.className = "gate-result " + (pass ? "is-pass" : "is-loop");
+  out.innerHTML = `<p><strong>${pass ? "✓ " : "↺ "}${pass ? g.passText : g.failText}</strong></p><div class="prompt-actions">${actions}</div>`;
+}
+
+function openStep(i) {
+  if (level === "beginner") { beginnerPos[stage.id] = i; renderPrompts(); }
+  $("prompt-steps").children[i]?.scrollIntoView({block: "start", behavior: "smooth"});
+}
+
+$("gate").addEventListener("submit", (e) => { e.preventDefault(); judgeGate(e.target); });
+$("gate").addEventListener("click", (e) => {
+  if (e.target.closest("[data-gate-reset]")) { loopRound(1); renderGate(); return; }
+  const b = e.target.closest("[data-open-step]");
+  if (!b) return;
+  const i = +b.dataset.openStep;
+  if (b.hasAttribute("data-new-round")) { loopRound(loopRound() + 1); renderGate(); }
+  openStep(i);
+});
+
+function renderAll() { renderTabs(); renderChain(); renderInputs(); renderPrompts(); renderGate(); renderNext(); }
 
 function fromHash(initial) {
   const found = LEVEL_STAGES.find((s) => s.id === location.hash.slice(1));
@@ -262,7 +322,7 @@ function renderRounds() {
       <text x="${x(i)}" y="${H - B + 18}" text-anchor="middle" class="rc-axis">R${i + 1}</text></g>`).join("");
   const first = rounds[0], last = rounds[n - 1], diff = Math.round((last.pct - first.pct) * 10) / 10;
   box.innerHTML = `
-    <p class="rounds-summary">${n === 1 ? `Round 1: <strong>${first.value}/${first.max}</strong>. Paste the next round's answer to see the trend.` : `Round 1 → round ${n}: <strong>${diff >= 0 ? "+" : ""}${diff} points</strong> (out of 100). ${last.pct >= 75 ? "Above the 75 line — strong enough to move on." : "Below the 75 line — run prompts 2 and 3 again."}`}</p>
+    <p class="rounds-summary">${n === 1 ? `Round 1: <strong>${first.value}/${first.max}</strong>. Paste the next round's answer to see the trend.` : `Round 1 → round ${n}: <strong>${diff >= 0 ? "+" : ""}${diff} points</strong> (out of 100). ${last.pct >= 75 ? "Above the 75 line." : "Below the 75 line."} Use your step's loop gate to decide whether to go round again.`}</p>
     <svg viewBox="0 0 ${W} ${H}" class="rc" role="img" aria-label="Score over ${n} rounds, from ${first.pct} to ${last.pct} out of 100">
       ${grid}<text x="${L + 6}" y="${y(75) - 6}" text-anchor="start" class="rc-target-label">75 = strong</text>
       <path d="${path}" class="rc-line"/>${pts}</svg>

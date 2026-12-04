@@ -14,7 +14,7 @@
 .ip-sample .review-example{font-size:.8rem}
 
 /* chain diagram */
-.chain{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px}
+.chain{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:34px}
 .chain li{margin:0;position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:20px 14px 14px;border:1px solid var(--line);border-radius:14px;background:#fbfcf8}
 .chain li+li::before{content:"→";position:absolute;left:-27px;top:50%;transform:translateY(-50%);color:#7fa58d;font-size:1.4rem;font-weight:700}
 .chain svg{width:40px;height:40px;padding:8px;border-radius:11px;background:var(--mint);fill:none;stroke:var(--green);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -201,3 +201,19 @@
 .ip-show textarea{margin-top:8px;font-family:ui-monospace,Consolas,monospace;font-size:.8rem;background:#f7faf5}
 .ip-example-line{margin:10px 0}
 .ip-next-row{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+
+/* loop gate */
+.ip-gate[hidden]{display:none}
+.gate-form{display:flex;flex-wrap:wrap;gap:14px;align-items:flex-end;margin-top:10px}
+.gate-form label{display:flex;flex-direction:column;gap:5px;font-size:.84rem;font-weight:700;flex:1 1 180px}
+.gate-form input[type=number]{padding:9px 11px;border:1px solid #cdd9cf;border-radius:9px;font:inherit;background:var(--white);color:inherit}
+.gate-form .gate-check{flex-direction:row;align-items:center;gap:9px;flex:1 1 100%;font-weight:500}
+.gate-form .prompt-actions{flex:1 1 100%;margin:0}
+.gate-result:empty{display:none}
+.gate-result{margin-top:14px;padding:12px 14px;border-radius:10px;border:1px dashed #a6bcab}
+.gate-result p{margin:0 0 8px}
+.gate-result.is-pass{border:2px solid var(--green)}
+.gate-result.is-loop{border:2px dashed #b9822b}
+
+/* a stage with a single prompt keeps a compact card */
+.chain li:only-child{width:100%;max-width:340px;justify-self:center}

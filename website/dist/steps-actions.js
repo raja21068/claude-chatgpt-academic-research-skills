@@ -10,7 +10,7 @@
     const tpl = stage.steps[i].prompts[level()];
     const a = topic() || "[describe your topic or idea]";
     const b = "[" + stage.bLabel.toLowerCase() + "]";
-    return tpl.replaceAll("{A}", a).replaceAll("{B}", b).replaceAll("{HONEST}", HONEST).replaceAll("{SCORE}", SCORE_TABLE);
+    return tpl.replaceAll("{A}", a).replaceAll("{B}", b).replaceAll("{HONEST}", HONEST);
   }
 
   async function copy(text) {

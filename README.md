@@ -19,8 +19,8 @@
 
 A free, step-by-step guide for using these skills with ChatGPT or Claude, from research idea to reviewed paper:
 
-- **[How it works](https://raja21068.github.io/claude-chatgpt-academic-research-skills/#how-it-works)**: the 6 research steps as one picture.
-- **[Prompts](https://raja21068.github.io/claude-chatgpt-academic-research-skills/idea-prompts.html)**: ready prompts for every step in **Beginner / Researcher / Expert** versions, with sample answers. Paste your AI answer back to see its score, a quality check, and your score over rounds.
+- **[How it works](https://raja21068.github.io/claude-chatgpt-academic-research-skills/#how-it-works)**: the 7 research steps as one picture.
+- **[Prompts](https://raja21068.github.io/claude-chatgpt-academic-research-skills/idea-prompts.html)**: ready prompts for every step in **Beginner / Researcher / Expert** versions, with loop gates for the idea and peer-review steps and sample answers. Paste your AI answer back to see its score, a quality check, and your score over rounds.
 - **[Worked examples](https://raja21068.github.io/claude-chatgpt-academic-research-skills/cases.html)**: two short picture stories (improving an idea, fixing a paper after review).
 - **[Audit examples](https://raja21068.github.io/claude-chatgpt-academic-research-skills/audits.html)**: seven AI-generated papers from Google's ScientistTwo, each with a one-page audit (what it says, what to check, limits). Not made by this workflow; credit and source: ScientistTwo.
 - **[Practice on a fake paper](https://raja21068.github.io/claude-chatgpt-academic-research-skills/#how-to)**: try a full AI review in about 5 minutes.
@@ -39,8 +39,8 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 | Literature | [16-Paper-Finder-Search](<16-Paper-Finder-Search (Input 1 Paper + List of Your Favourite Journals )>) | Find papers from one seed paper and your preferred journals |
 | Code | [2- code generation](<2- code generation>) | Write and debug experiment code (Research Code Agent V5) |
 | Writing | [3- paper-writing](<3- paper-writing>) | Draft the manuscript, tables and results text (Paper Writing Agent V2) |
-| Review | [20- Paper Review Agent](<20- Paper Review Agent>) | Evidence-based referee report with page references (Beihang Referee) |
-| Review | [4- academic-paper-reviewer](<4- academic-paper-reviewer>) | Multi-reviewer panel, including a devil's-advocate reviewer |
+| Review | [4- academic-paper-reviewer](<4- academic-paper-reviewer>) | Beihang Referee agent and the senior-reviewer prompt |
+| Review | [20- Paper Review Agent](<20- Paper Review Agent>) | Beihang Referee guide and an example report |
 | Figures | [8-Paper-Figure-Generation](8-Paper-Figure-Generation) | Method diagrams, plots and paper illustrations |
 | Proofs | [9-Proof-checker](9-Proof-checker) | Check and write mathematical proofs |
 | Poster | [5-paper-poster](5-paper-poster) | Turn a paper into a poster |
