@@ -6,4 +6,4 @@
 .pic-card img{display:block;width:100%;height:auto}
 .pic-card figcaption{display:grid;gap:6px;padding:16px clamp(16px,3vw,26px) 20px}
 .pic-card figcaption>strong{font:500 clamp(19px,2.4vw,24px)/1.25 var(--serif);letter-spacing:-.02em}
-.pic-card figcaption span{font-size:.92rem;color:#384c40;line-height:1.55;max-width:80ch}
+.pic-card figcaption span{font-size:.92rem;color:#4A453A;line-height:1.55;max-width:80ch}
