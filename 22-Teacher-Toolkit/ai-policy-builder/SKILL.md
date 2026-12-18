@@ -1,6 +1,6 @@
 ---
 name: ai-policy-builder
-description: Drafts a course-level or assignment-level AI-use policy: what's permitted, what must be disclosed, what counts as a violation, and how disclosure should be formatted, tailored to the course's actual assignment types, with an enforcement section that reflects the real, documented limits of AI-detection tools rather than overstating them. Use when the user says "AI policy", "can students use ChatGPT", "academic integrity and AI", or wants a clear statement for a syllabus or assignment.
+description: "Drafts a course-level or assignment-level AI-use policy: what's permitted, what must be disclosed, what counts as a violation, and how disclosure should be formatted, tailored to the course's actual assignment types, with an enforcement section that reflects the real, documented limits of AI-detection tools rather than overstating them. Use when the user says \"AI policy\", \"can students use ChatGPT\", \"academic integrity and AI\", or wants a clear statement for a syllabus or assignment."
 argument-hint: '[course or assignment description] [--stance restrictive|permissive|graduated]'
 allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
 ---

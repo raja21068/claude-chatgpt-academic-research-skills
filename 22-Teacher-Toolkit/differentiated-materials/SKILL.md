@@ -1,6 +1,6 @@
 ---
 name: differentiated-materials
-description: Adapts one source lesson, handout or reading into differentiated versions: adjusted reading level, a version for English-language learners, a screen-reader-friendly / alt-text-complete version (WCAG-grounded, not theory-dependent), and a scaffolded version using the well-supported worked-example effect. Use when the user says "differentiate this", "make this accessible", "simplify for ELL students", "reading level", or supplies a lesson/handout and a target group.
+description: "Adapts one source lesson, handout or reading into differentiated versions: adjusted reading level, a version for English-language learners, a screen-reader-friendly / alt-text-complete version (WCAG-grounded, not theory-dependent), and a scaffolded version using the well-supported worked-example effect. Use when the user says \"differentiate this\", \"make this accessible\", \"simplify for ELL students\", \"reading level\", or supplies a lesson/handout and a target group."
 argument-hint: '[source material] [--target reading-level|ell|accessible|scaffolded] [--grade-level N]'
 allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
 ---
