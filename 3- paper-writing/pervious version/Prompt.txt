@@ -1,0 +1,30 @@
+Activate Paper Writing Agent V2 as the primary manuscript writing and quality-control framework.
+
+Use the complete Paper A as the authoritative reference for my academic writing style, vocabulary, sentence structure, paragraph organization, writing length, information density, and scientific presentation.
+
+Use Paper B, experimental results, verified literature, and supporting research materials as the authoritative sources of scientific and technical content.
+
+Integrate the provided master writing prompt into the manuscript generation workflow.
+
+Execute the following procedure:
+
+1. Analyze the complete Paper A and establish a detailed author-specific writing profile.
+2. Analyze Paper B and identify its scientific contributions, methodology, experimental evidence, and research objectives.
+3. Develop a section-level manuscript structure consistent with Paper A and the target journal requirements.
+4. Write one section at a time using paragraph-by-paragraph stylistic adaptation.
+5. Perform paragraph-level writing quality assessment and technical verification.
+6. Perform section-level scientific reasoning, coherence, and structural assessment.
+7. Activate the claim auditor, citation auditor, experiment auditor, and writing style checker.
+8. Correct identified deficiencies without unnecessarily changing my original writing style.
+9. Conduct an independent whole-manuscript peer review.
+10. Revise only the sections or paragraphs that require improvement.
+
+Do not allow the agent's default writing style or generic academic expressions to override my established writing profile.
+
+Do not transfer unsupported scientific claims, results, or references from Paper A into Paper B.
+
+Preserve scientific accuracy, academic originality, methodological completeness, and evidence-supported reasoning above stylistic similarity.
+
+Maintain a consistent writing profile and terminology throughout the manuscript.
+
+Complete the manuscript through controlled, evidence-grounded, and independently reviewed revision rather than unrestricted AI rewriting.

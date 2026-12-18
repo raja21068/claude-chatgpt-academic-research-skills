@@ -1,3 +1,5 @@
+evaluate and rate this paper out of 10 on 20+ various categories
+
 You are acting as a senior peer reviewer for a high-level  journal.
 Your task is to conduct a deep, field-aware, construct-level critique of the manuscript below.
 Write in the tone of an experienced academic reviewer: precise, serious, analytically rigorous, and non-emotional. Avoid praise inflation. Avoid vague comments. Every critique must be grounded in reasoning.
@@ -106,4 +108,3 @@ Do not summarize the manuscript unless necessary for critique.
 Manuscript begins below:
 
 [PASTE MANUSCRIPT]
-evaluate and rate this paper out of 10 on 20+ various categories
