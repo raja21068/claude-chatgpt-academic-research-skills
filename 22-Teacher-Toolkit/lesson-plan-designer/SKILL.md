@@ -2,7 +2,7 @@
 name: lesson-plan-designer
 description: "Designs one class session (50-180 minutes) with a minute-by-minute timeline, backward from stated learning objectives, enforcing an active-learning check per objective based on the STEM active-learning evidence. Use when the user says \"plan a lecture\", \"lesson plan for\", \"design a class on\", or names a topic and a session length."
 argument-hint: '[topic] [--minutes 75] [--objectives "..."] [--level intro|advanced]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Lesson Plan Designer

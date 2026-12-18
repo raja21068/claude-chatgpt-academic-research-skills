@@ -2,7 +2,7 @@
 name: rubric-builder
 description: "Builds an analytic grading rubric (criteria x performance levels) from an assignment description, grounded in the rubric-design research (task-specific analytic rubrics with exemplars improve scoring reliability). Flags ambiguous, overlapping or ungradeable cells and fixes them, then self-checks the result. Use when the user says \"build a rubric\", \"grade this assignment\", \"rubric for my assignment\", or pastes an assignment prompt and asks how to assess it."
 argument-hint: '[assignment description or file] [--levels N] [--weighted]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Rubric Builder

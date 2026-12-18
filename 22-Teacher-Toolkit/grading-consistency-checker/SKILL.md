@@ -2,7 +2,7 @@
 name: grading-consistency-checker
 description: "Audits a batch of graded submissions (scores plus the rubric used) for consistency: flags submissions with similar content but different scores, scores that don't match the rubric's own cell descriptions, and drift over the grading session (a documented phenomenon in grading research). Use when the user says \"check my grading\", \"am I being consistent\", \"grading consistency\", or supplies a rubric plus a set of scored submissions."
 argument-hint: '[rubric] [submissions + scores] [--threshold moderate|strict]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Grading Consistency Checker

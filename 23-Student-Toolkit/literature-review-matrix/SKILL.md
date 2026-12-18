@@ -2,7 +2,7 @@
 name: literature-review-matrix
 description: "Builds a literature review matrix from papers the student supplies: one row per paper (question, method, data, key finding, limitation), then a concept-centric synthesis that groups papers by idea, marks agreements, contradictions and gaps, and suggests where the student's own work could fit. Never invents or adds papers, because chat models fabricate citations. Use when the user says \"literature review\", \"compare these papers\", \"build a lit review matrix\", \"find the research gap\", or uploads several papers for a thesis or review."
 argument-hint: '[papers as PDFs, abstracts, or notes] [--question "your research question"]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Literature Review Matrix

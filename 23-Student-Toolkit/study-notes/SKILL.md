@@ -2,7 +2,7 @@
 name: study-notes
 description: "Turns lecture slides, a transcript, or a reading into short structured notes, question-and-answer flashcards, and a mixed practice quiz with an answer key, plus a spaced review plan. Weighted toward self-testing rather than summaries, because the learning-science evidence rates practice testing and spaced practice far above rereading and summarising. Works only from the material provided. Use when the user says \"make study notes\", \"turn these slides into flashcards\", \"quiz me on this lecture\", or \"help me revise for my exam\"."
 argument-hint: '[slides, transcript or reading] [--exam-date YYYY-MM-DD] [--cards N]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Study Notes and Self-Test

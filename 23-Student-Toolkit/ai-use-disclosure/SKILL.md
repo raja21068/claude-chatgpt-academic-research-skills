@@ -2,7 +2,7 @@
 name: ai-use-disclosure
 description: "Helps a student or researcher write an honest AI-use disclosure statement for an assignment, thesis, or manuscript. Asks what tools were used, for which tasks, and what the student checked or changed, then drafts a statement in the format their course, university, or journal asks for, and flags any use the stated policy does not allow. Use when the user says \"how do I disclose AI\", \"write an AI statement\", \"AI declaration for my thesis\", \"journal asks about AI use\", or is unsure whether their AI use was allowed."
 argument-hint: '[what you used AI for] [--for assignment|thesis|journal] [--policy file or text]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # AI-Use Disclosure Statement

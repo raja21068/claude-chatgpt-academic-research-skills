@@ -2,7 +2,7 @@
 name: feedback-generator
 description: "Writes individual student feedback from a graded submission and its rubric, specific enough to be actionable, consistent with the score given, and reusable at scale via a feedback bank for common issues. Use when the user says \"write feedback for this submission\", \"feedback for my students\", or supplies graded work and a rubric."
 argument-hint: '[submission + score + rubric] [--tone encouraging|direct] [--max-words 200]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Feedback Generator

@@ -2,7 +2,7 @@
 name: quiz-exam-generator
 description: "Generates quiz or exam questions (MCQ, short answer, problem-based) from lecture notes or learning objectives, tagged by Bloom's level, with real distractors (each tied to a named misconception), a full answer key, and a coverage report. Use when the user says \"make a quiz\", \"write exam questions\", \"test bank\", or pastes lecture notes and asks for assessment questions."
 argument-hint: '[lecture notes or topic] [--n 10] [--format mcq|short|mixed] [--difficulty intro|advanced]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Quiz and Exam Generator

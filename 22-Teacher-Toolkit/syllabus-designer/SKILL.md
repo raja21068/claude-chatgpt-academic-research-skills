@@ -2,7 +2,7 @@
 name: syllabus-designer
 description: "Drafts a course syllabus using backward design (Wiggins & McTighe): course description, learning objectives, week-by-week topic map, assessment weighting, and policies (late work, academic integrity, AI use, accessibility). Flags anything invented (dates, office hours, institutional wording) rather than guessing. Use when the user says \"write a syllabus\", \"design a course\", \"course outline\", or names a course title and length."
 argument-hint: '[course title] [--weeks 15] [--level intro|advanced] [--credit-hours N]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Syllabus Designer

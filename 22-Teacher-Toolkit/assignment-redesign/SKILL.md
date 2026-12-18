@@ -2,7 +2,7 @@
 name: assignment-redesign
 description: "Redesigns an existing assignment for a course where students have AI, turning a single take-home product into staged work with a visible process (drafts, a process log, a short oral or in-class check, a reflection). Grounded in 2026 faculty reporting and teaching-centre guidance; honest that no assignment is AI-proof and that AI detectors are unreliable. Use when the user says \"AI-proof my assignment\", \"redesign this assignment\", \"students are using ChatGPT for this\", or pastes an assignment and asks how to keep it meaningful."
 argument-hint: '[assignment text or file] [--policy allowed|limited|none] [--class-size N]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Assignment Redesign

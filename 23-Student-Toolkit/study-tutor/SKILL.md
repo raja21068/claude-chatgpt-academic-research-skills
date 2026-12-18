@@ -2,7 +2,7 @@
 name: study-tutor
 description: "A Socratic study tutor for a topic or problem the student is stuck on. Finds out what the student already knows, explains at their level, gives graduated hints before any full solution, and ends with a short self-check. Grounded in evidence that unrestricted AI answers can hurt learning while hint-first tutoring does not. Use when the user says \"help me understand\", \"explain this\", \"I don't get this topic\", \"tutor me\", or pastes a homework problem and asks for help learning it."
 argument-hint: '[topic or problem] [--level intro|intermediate|advanced]'
-allowed-tools: Bash(*), Read, Grep, Glob, Write, Edit
+allowed-tools: Read, Write, Edit, Grep, Glob
 ---
 
 # Study Tutor
