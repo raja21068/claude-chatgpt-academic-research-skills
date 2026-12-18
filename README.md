@@ -2,6 +2,11 @@
 
 [![Open the website](https://img.shields.io/badge/🌐_Website-Student_Research_Workflow-245441?style=for-the-badge)](https://raja21068.github.io/claude-chatgpt-academic-research-skills/)
 [![Watch the video](https://img.shields.io/badge/▶_Video-Watch_on_YouTube-c4302b?style=for-the-badge)](https://youtu.be/vhvtOVsnYLg?t=120)
+[![License: MIT](https://img.shields.io/badge/License-MIT-1D1F1E?style=for-the-badge)](LICENSE)
+[![All skills](https://img.shields.io/badge/Browse-All_skills-C8372B?style=for-the-badge)](https://raja21068.github.io/toolkit.html)
+
+**For researchers, teachers and students.** Free skills you download and use in ChatGPT or Claude, no API key needed.
+Jump to: [Research skills](#-whats-included) · [Teacher toolkit](22-Teacher-Toolkit) · [Student toolkit](23-Student-Toolkit) · [How to use a skill](https://raja21068.github.io/toolkit.html#how-it-works)
 
 ## 🎥 Watch the Demo Video
 
@@ -80,3 +85,7 @@ Not sure where to begin? Do the [practice review](https://raja21068.github.io/cl
 
 - ARIS Methodology: [Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
 - PaperOrchestra: [PaperOrchestra GitHub](https://github.com/raja21068/PaperOrchestra)
+
+## License
+
+[MIT](LICENSE). Free to use, change and share, including in your own courses and labs. Please keep the copyright notice.
