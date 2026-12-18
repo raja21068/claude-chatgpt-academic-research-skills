@@ -14,7 +14,7 @@
 
 Everything else in this repository is built for the researcher's side of academic work: writing, reviewing and presenting a paper. This folder is for the other half of the job, teaching, which the rest of the repo does not cover at all.
 
-Faculty surveys keep finding the same gap: most teachers already use AI to build materials, but far fewer have had any real training in how, and the areas they ask for help with most are grading consistency, lesson and assessment design, and a clear AI-use policy for their own classroom. These eight skills are built directly against that gap.
+Faculty surveys keep finding the same gap: most teachers already use AI to build materials, but far fewer have had any real training in how, and the areas they ask for help with most are grading consistency, lesson and assessment design, and a clear AI-use policy for their own classroom. These eight skills are built directly against that gap, and each is cited against real research rather than generic "best practice" claims (see each skill's own "Grounded in" section) — including being honest where that research is contested, such as AI-detector false-positive rates and the actual evidence behind Universal Design for Learning. Each skill also runs a self-critique pass before returning its draft, the same two-pass pattern this repository's `9-Proof-checker` skill uses.
 
 ## What this folder contains
 
