@@ -1,0 +1,4 @@
+-- PersonalOS Everyday Prompt Database schema v1
+-- Tables: schema_info, categories, sources, prompts, source_category_relevance,
+-- prompt_collections, collection_prompts, and prompts_fts when SQLite FTS5 is available.
+-- Foreign keys are enabled by the builder.

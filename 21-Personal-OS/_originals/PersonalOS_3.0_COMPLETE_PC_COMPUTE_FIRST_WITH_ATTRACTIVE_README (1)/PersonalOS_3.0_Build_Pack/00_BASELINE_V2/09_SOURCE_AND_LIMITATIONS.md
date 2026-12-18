@@ -1,0 +1,7 @@
+# 9 — Source basis and limitations
+
+The source setup archive contains PERSONALOS_SETUP.md, README.md and a proprietary DOCX skill. The original friend-template section explicitly excludes personal project records, logs, indexes, transcripts, credentials and machine-specific settings. The supplied repository snapshot was also reopened: its architecture describes pmem, NOW pages, project map, lessons, hooks, mover/undo, guard, skill registry and local SQLite document search. Inspection of docsearch.py confirms a path-keyed files table, FTS5 trigram chunks and size/mtime incremental checks. Six custom skill descriptions were inspected.
+
+This kit retains the original principles: one coordinator, project-scoped memory, safe file transactions, approval gates, local testing and recoverability. New proposals include universal registry, token BM25 alongside trigram, optional vectors/CLIP, artifact and conversation indexing, hybrid routing, safe archive inspection and desktop organization.
+
+No original personal records, proprietary skill text, third-party code, machine-specific paths, database, Git history or conversation exports are included. Skill text is newly authored for a portable setup. The original upload had an incomplete mounted copy of the large archive; a separately available complete copy was readable. No Windows installation, live hook, search benchmark or executable implementation was tested for this new starter package. Installation commands and optional package choices require verification on the target PC.
