@@ -84,8 +84,10 @@ Not sure where to begin? Do the [practice review](https://raja21068.github.io/cl
 ## 📚 Acknowledgements
 
 - ARIS Methodology: [Auto-claude-code-research-in-sleep](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep)
+- Deep research, academic paper and academic pipeline skills (the three full-pipeline zips): by Cheng-I Wu, [academic-research-skills](https://github.com/Imbad0202/academic-research-skills), CC BY-NC 4.0
+- Beihang Referee: by Nikesh Lagun, [beihang-referee](https://github.com/neekeesh03/beihang-referee), MIT
 - PaperOrchestra: [PaperOrchestra GitHub](https://github.com/raja21068/PaperOrchestra)
 
 ## License
 
-[MIT](LICENSE). Free to use, change and share, including in your own courses and labs. Please keep the copyright notice.
+[MIT](LICENSE) for this repository's original material: free to use, change and share, including in your own courses and labs. Please keep the copyright notice. Some included material is by other authors under its own license, including three zips under CC BY-NC 4.0 (no commercial use): see [THIRD_PARTY.md](THIRD_PARTY.md).
