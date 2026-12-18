@@ -49,6 +49,7 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 | Patent | [10- Patent](<10- Patent>) | Invention disclosure through claims, specification and filing format |
 | Full pipelines | [13_academic-pipeline-agent.zip](13_academic-pipeline-agent.zip), [14-deep-research-agnet.zip](14-deep-research-agnet.zip), [3_academic-paper_skills_agent_for_all_fileds.zip](3_academic-paper_skills_agent_for_all_fileds.zip) | End-to-end pipeline, deep research, and a general paper-writing skill |
 | Other | [15- CV](<15- CV>), [17- Removing AI](<17- Removing AI>), [18-full-stack applications](<18-full-stack applications>), [19-phd_apply_agnet_localy](19-phd_apply_agnet_localy), [Miscs](Miscs) | CV builder, humanizer, SaaS app factory, PhD outreach agent, small general skills |
+| Teaching | [22-Teacher-Toolkit](<22-Teacher-Toolkit>) | Rubrics, quizzes, lesson plans, a syllabus, grading consistency, feedback, an AI-use policy, and accessible/differentiated versions of your own material |
 
 ### Workflow stages and commands
 

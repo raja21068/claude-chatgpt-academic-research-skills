@@ -1,0 +1,45 @@
+<div align="center">
+
+# Teacher Toolkit
+
+### Eight skills for the work around teaching, not around writing a paper
+
+**Rubrics, quizzes, lesson plans, a syllabus, grading consistency, feedback, an AI-use policy, and accessible versions of your own material. Each one drafts from what you give it, nothing is invented about your students or your institution.**
+
+</div>
+
+---
+
+## Why this folder exists
+
+Everything else in this repository is built for the researcher's side of academic work: writing, reviewing and presenting a paper. This folder is for the other half of the job, teaching, which the rest of the repo does not cover at all.
+
+Faculty surveys keep finding the same gap: most teachers already use AI to build materials, but far fewer have had any real training in how, and the areas they ask for help with most are grading consistency, lesson and assessment design, and a clear AI-use policy for their own classroom. These eight skills are built directly against that gap.
+
+## What this folder contains
+
+| Skill | Use it when | What you get |
+|---|---|---|
+| [`rubric-builder/`](rubric-builder) | You have an assignment and no rubric, or an old vague one | An analytic rubric, cell by cell, with ambiguous wording flagged and fixed |
+| [`quiz-exam-generator/`](quiz-exam-generator) | You need test questions from your own lecture material | Tagged questions (by Bloom's level and objective), real distractors, a full answer key, a coverage report |
+| [`lesson-plan-designer/`](lesson-plan-designer) | You're planning one class session | A minute-by-minute plan built backward from what students should walk out able to do |
+| [`syllabus-designer/`](syllabus-designer) | You're designing or revising a whole course | A full syllabus: objectives, week-by-week map, assessment weights, and a policy section (including an AI-use policy) |
+| [`grading-consistency-checker/`](grading-consistency-checker) | You've already graded a batch and want a second pass | A report on submissions scored inconsistently with each other or with the rubric's own wording |
+| [`feedback-generator/`](feedback-generator) | You need to turn a score into feedback the student reads | Specific, rubric-tied feedback under a length cap, consistent with the grade given |
+| [`ai-policy-builder/`](ai-policy-builder) | Your syllabus has no real AI policy, or just one vague line | A per-assignment-type policy: what's allowed, what must be disclosed, how, and what happens if it isn't |
+| [`differentiated-materials/`](differentiated-materials) | One lesson needs to reach students at different levels | Reading-level, English-language-learner, accessible, and scaffolded versions of the same material, same learning objective in every version |
+
+## What this is not
+
+It does not grade your students for you, decide a borderline case, or write your institution's policy from scratch — it fills in a draft, flags anywhere it had to guess, and leaves every judgment call that is actually yours (a specific student, a specific exception, a specific institutional rule) to you.
+
+## Quick start
+
+1. Open the skill folder for the task you need.
+2. **In ChatGPT or Claude (browser):** use `PROMPT.md` — paste it into a new chat, then follow up as described.
+3. **In Claude Code:** point it at the folder's `SKILL.md`, or copy it into `.claude/skills/`.
+4. Read the output against that skill's "quality bar" before you use it with a real class.
+
+## Sources this folder was built from
+
+Faculty-need findings: [Digital Education Council Global AI Faculty Survey (2026)](https://www.digitaleducationcouncil.com/resource-library-items/digital-education-council-global-ai-faculty-survey), [Elon University / AAC&U faculty AI survey (Jan 2026)](https://imaginingthedigitalfuture.org/wp-content/uploads/2026/01/Elon-AACU-faculty-AI-survey-full-report-1-21-26.pdf).
