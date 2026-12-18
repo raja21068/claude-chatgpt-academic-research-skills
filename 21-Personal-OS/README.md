@@ -110,6 +110,8 @@ PersonalOS/
 
 ## Get started
 
+> **Easiest start:** upload this zip to Claude (Claude Code, Cowork or a Claude project) and say: **"Read START_HERE_FOR_CLAUDE.md and set up PersonalOS for me."** Claude will ask you a few questions, then install and build it step by step, asking before every change.
+
 > **New here? Start with [`PersonalOS/GETTING_STARTED.md`](PersonalOS/GETTING_STARTED.md)**: step-by-step installs for Python, Git, Claude Code, Office and PDF reading, OCR, optional local tools, memory and phone use.
 
 > **Important.** This package is a design and build blueprint. It does not claim that every feature already runs. Audit what you have before changing anything.
