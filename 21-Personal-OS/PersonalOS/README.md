@@ -110,6 +110,8 @@ PersonalOS/
 
 ## Get started
 
+> **New here? Start with [`GETTING_STARTED.md`](GETTING_STARTED.md)**: step-by-step installs for Python, Git, Claude Code, Office and PDF reading, OCR, optional local tools, memory and phone use.
+
 > **Important.** This package is a design and build blueprint. It does not claim that every feature already runs. Audit what you have before changing anything.
 
 1. **Read** `docs/1-core/README_FIRST.md`, then `docs/1-core/02_TARGET_ARCHITECTURE.md`.
