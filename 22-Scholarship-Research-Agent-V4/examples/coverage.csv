@@ -1,0 +1,16 @@
+category,status,query,source_ids,result,reason,next_action
+recognition_programme,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+regional_institutions,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+national_funding,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+regional_funding,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+institution_funding,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+faculty_external_funding,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+grade_award,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+discounts,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+continuing_awards,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+actual_fees_low_cost,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+local_language,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+additional_rounds,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+tests_documents,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+visa_financial,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches
+temporal_conflict,NOT_SEARCHED,,,,"synthetic example, no live search performed",run relevant searches

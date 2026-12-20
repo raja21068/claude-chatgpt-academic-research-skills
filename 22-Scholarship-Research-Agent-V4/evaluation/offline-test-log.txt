@@ -1,0 +1,39 @@
+test_dated_fx (test_v4.CostsTests.test_dated_fx) ... ok
+test_delayed_reimbursement (test_v4.CostsTests.test_delayed_reimbursement) ... ok
+test_false_offer (test_v4.CostsTests.test_false_offer) ... ok
+test_fixed_grant (test_v4.CostsTests.test_fixed_grant) ... ok
+test_in_kind (test_v4.CostsTests.test_in_kind) ... ok
+test_missing_cost (test_v4.CostsTests.test_missing_cost) ... ok
+test_missing_fx (test_v4.CostsTests.test_missing_fx) ... ok
+test_missing_year (test_v4.CostsTests.test_missing_year) ... ok
+test_no_award (test_v4.CostsTests.test_no_award) ... ok
+test_offer_link (test_v4.CostsTests.test_offer_link) ... ok
+test_percentage_waiver (test_v4.CostsTests.test_percentage_waiver) ... ok
+test_stacking_and_overclaim (test_v4.CostsTests.test_stacking_and_overclaim) ... ok
+test_stipend (test_v4.CostsTests.test_stipend) ... ok
+test_unknown_field (test_v4.CostsTests.test_unknown_field) ... ok
+test_written_excludes_hypothetical (test_v4.CostsTests.test_written_excludes_hypothetical) ... ok
+test_explicit_unsearched (test_v4.CoverageTests.test_explicit_unsearched) ... ok
+test_missing_category (test_v4.CoverageTests.test_missing_category) ... ok
+test_no_search_proof_record (test_v4.CoverageTests.test_no_search_proof_record) ... ok
+test_conflict (test_v4.EvidenceTests.test_conflict) ... ok
+test_empty_reject (test_v4.EvidenceTests.test_empty_reject) ... ok
+test_malformed_url (test_v4.EvidenceTests.test_malformed_url) ... ok
+test_missing_authority (test_v4.EvidenceTests.test_missing_authority) ... ok
+test_missing_reviewer (test_v4.EvidenceTests.test_missing_reviewer) ... ok
+test_published_after_access (test_v4.EvidenceTests.test_published_after_access) ... ok
+test_scope (test_v4.EvidenceTests.test_scope) ... ok
+test_snippet (test_v4.EvidenceTests.test_snippet) ... ok
+test_stale (test_v4.EvidenceTests.test_stale) ... ok
+test_synthetic_structure_pass (test_v4.EvidenceTests.test_synthetic_structure_pass) ... ok
+test_unknown_reference (test_v4.EvidenceTests.test_unknown_reference) ... ok
+test_wrong_header (test_v4.EvidenceTests.test_wrong_header) ... ok
+test_cycle (test_v4.ScheduleTests.test_cycle) ... ok
+test_impossible_deadline (test_v4.ScheduleTests.test_impossible_deadline) ... ok
+test_missing_dependency (test_v4.ScheduleTests.test_missing_dependency) ... ok
+test_valid_plan (test_v4.ScheduleTests.test_valid_plan) ... ok
+
+----------------------------------------------------------------------
+Ran 34 tests in 0.009s
+
+OK

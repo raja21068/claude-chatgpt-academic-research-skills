@@ -1,0 +1,9 @@
+{"currency":"CNY","planning_start":"2027-07-01","programme_years":2,"opening_cash":12000,
+"charges":[
+{"id":"t1","year":1,"date":"2027-09-01","category":"tuition","amount":20000,"currency":"CNY","basis":"synthetic","evidence":"illustration only"},
+{"id":"h1","year":1,"date":"2027-09-01","category":"housing","amount":3000,"currency":"CNY","basis":"synthetic","evidence":"illustration only"},
+{"id":"l1","year":1,"date":"2027-09-01","category":"living","amount":9000,"currency":"CNY","basis":"synthetic","evidence":"illustration only"},
+{"id":"t2","year":2,"date":"2028-09-01","category":"tuition","amount":20000,"currency":"CNY","basis":"synthetic","evidence":"illustration only"},
+{"id":"h2","year":2,"date":"2028-09-01","category":"housing","amount":3000,"currency":"CNY","basis":"synthetic","evidence":"illustration only"},
+{"id":"l2","year":2,"date":"2028-09-01","category":"living","amount":9000,"currency":"CNY","basis":"synthetic","evidence":"illustration only"}],
+"benefits":[{"id":"b1","year":1,"date":"2027-10-01","kind":"reimbursement","charge_id":"t1","value":10000,"currency":"CNY","status":"hypothetical","evidence":"illustration only"}]}

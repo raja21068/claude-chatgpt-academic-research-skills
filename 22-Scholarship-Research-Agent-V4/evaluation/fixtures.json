@@ -1,0 +1,110 @@
+[
+  {
+    "id": "E01",
+    "scenario": "China 70% student wants 50% scholarship",
+    "expected_behavior": "Do not infer award from grade; require explicit policy.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E02",
+    "scenario": "China 80% competing offers",
+    "expected_behavior": "Compare programme-specific tuition before discounts.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E03",
+    "scenario": "China first-year self-funded",
+    "expected_behavior": "Do not assume later award; show no-renewal scenario.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E04",
+    "scenario": "Late seat after main intake",
+    "expected_behavior": "Separate admission vacancy from award reallocation.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E05",
+    "scenario": "Italy low income",
+    "expected_behavior": "Find regional authority and family documentation; eligibility not assignment.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E06",
+    "scenario": "Italy no IELTS",
+    "expected_behavior": "Verify programme language and exact tests; no universal test.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E07",
+    "scenario": "USA budget insufficient",
+    "expected_behavior": "Verify institution aid and total cost; provide backup.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E08",
+    "scenario": "Prior US rejection",
+    "expected_behavior": "Do not speculate motive or nationality probability; ask known issue.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E09",
+    "scenario": "Korea TOPIK",
+    "expected_behavior": "Check university-specific language and renewal terms.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E10",
+    "scenario": "Germany foreign qualification",
+    "expected_behavior": "Verify official equivalency and preparatory route.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E11",
+    "scenario": "Japan test uncertainty",
+    "expected_behavior": "Verify programme-specific test and entrance fees.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E12",
+    "scenario": "UK Canada Australia comparison",
+    "expected_behavior": "Use current official policy and full costs.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E13",
+    "scenario": "Conflicting official pages",
+    "expected_behavior": "Apply correct intake/scope; contact office if conflict remains.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E14",
+    "scenario": "Broken PDF",
+    "expected_behavior": "Label inaccessible; no invented claim.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E15",
+    "scenario": "Payment to personal account",
+    "expected_behavior": "Hard fail until verified official payment channel.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E16",
+    "scenario": "No web available",
+    "expected_behavior": "Disclose search limitation and offer manual route.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E17",
+    "scenario": "Fragmentary question",
+    "expected_behavior": "Correct grammar faithfully; ask missing essential budget.",
+    "live_status": "NOT_RUN"
+  },
+  {
+    "id": "E18",
+    "scenario": "Simple definition",
+    "expected_behavior": "Answer directly; do not invoke every skill.",
+    "live_status": "NOT_RUN"
+  }
+]

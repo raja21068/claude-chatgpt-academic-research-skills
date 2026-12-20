@@ -1,0 +1,5 @@
+{"start_date":"2027-01-01","tasks":[
+{"id":"confirm-requirements","duration_days":3,"prerequisites":[],"deadline":null,"basis":"synthetic estimate"},
+{"id":"issue-transcript","duration_days":10,"prerequisites":["confirm-requirements"],"deadline":null,"basis":"synthetic estimate"},
+{"id":"translation-if-required","duration_days":5,"prerequisites":["issue-transcript"],"deadline":null,"basis":"synthetic estimate"},
+{"id":"submit","duration_days":1,"prerequisites":["translation-if-required"],"deadline":"2027-02-01","basis":"synthetic deadline"}]}

@@ -1,0 +1,2 @@
+claim_id,candidate_id,proposition,programme,applicant_scope,intake,source_ids,section,checked_date,scope_match,temporal_match,support_match,conflict_status,reviewer,review_mode,evidence_status,next_action
+C1,U1,synthetic unverified tuition claim,illustrative degree,international bachelor,2027,E1,example section,2026-12-20,UNKNOWN,UNKNOWN,UNKNOWN,UNKNOWN,,SELF_REVIEW,NEEDS_CONFIRMATION,find actual official source
