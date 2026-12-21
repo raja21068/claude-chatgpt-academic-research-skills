@@ -76,8 +76,8 @@ test("nothing is added when carrying is off, nothing is saved, or the result is 
 
 test("the page can say where a step's result will be used", () => {
   const {memory, stages} = page();
-  assert.deepEqual(plain(memory.usedIn("review", stages)), ["3 · First draft, prompt 2"]);
-  assert.ok(memory.usedIn("idea", stages).includes("2 · Benchmark paper, prompt 1"));
+  assert.deepEqual(plain(memory.usedIn("review", stages)), ["Protocol & manuscript, prompt 2"]);
+  assert.ok(memory.usedIn("idea", stages).includes("Literature & journal mapping, prompt 1"));
 });
 
 test("results, details and the stopping point survive a reload", () => {
@@ -114,7 +114,7 @@ test("a downloaded project file is readable and restores everything", () => {
   const file = a.memory.exportFile(a.memory.snapshot(storage, a.stages), a.stages, "2026-12-04");
   assert.ok(file.includes("# My research project"));
   assert.ok(file.includes("Library visit forecasting"));
-  assert.ok(file.includes("1 · Idea"));
+  assert.ok(file.includes("Idea discovery"));
 
   const target = fakeStorage();
   const b = page(target);
@@ -194,3 +194,18 @@ test("the home page Copy buttons use the same saved project", () => {
   assert.ok(text.includes("IDEA-BRIEF-TEXT"));
   assert.ok(text.includes("Education data journals"));
 });
+
+
+test("the evidence-driven formula retains the seven existing prompt module IDs and six working audit shortcuts", () => {
+  const {stages} = page(fakeStorage(), ["steps-actions.js"]);
+  assert.deepEqual(plain(stages.map(s => s.id)), ["idea", "literature", "draft", "code", "results", "review", "journal"]);
+  const html = source("index.html");
+  assert.equal((html.match(/class="ef-stage"/g) || []).length, 6);
+  assert.equal((html.match(/class="ef-gate"/g) || []).length, 6);
+  const shortcuts = [...html.matchAll(/class="sm-copy" data-stage="([^"]+)" data-i="(\d+)"/g)];
+  assert.equal(shortcuts.length, 6);
+  for (const [, id, i] of shortcuts) assert.ok(stageOf(stages, id).steps[Number(i)].prompts.beginner);
+  assert.match(stageOf(stages, "idea").gate.passText, /Advisory/);
+  assert.match(stageOf(stages, "review").gate.passText, /Advisory/);
+});
+
