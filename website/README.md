@@ -2,14 +2,14 @@
 
 Live site: **https://raja21068.github.io/claude-chatgpt-academic-research-skills/**
 
-A static website (plain HTML, CSS and JavaScript, no build step) that guides students through seven research steps with ChatGPT or Claude: idea (generate, score, attack, loop), benchmark paper, first draft, code, results, peer review (loop), journal and submission.
+A static website (plain HTML, CSS and JavaScript, no build step) that guides students through six evidence-driven research stages: idea discovery, literature and journal mapping, research and experimentation, manuscript writing, independent scientific and editorial review, and journal submission. Each has a verification gate and human decision. ResearchLedger records evidence continuously. Seven existing prompt modules support the six stages; use the protocol prompts before experimentation and manuscript-writing prompts after validation.
 
 ## Pages
 
 | File | What it is |
 |---|---|
-| `dist/index.html` | Home: "How it works" diagram, the seven steps, and a 5-minute practice review |
-| `dist/idea-prompts.html` | Prompts for every step in Beginner / Researcher / Expert versions, loop gates for Idea and Peer review, sample answers, answer check and score-over-rounds chart |
+| `dist/index.html` | Home: "How it works" diagram, the six-stage evidence-driven research formula, and a 5-minute practice review |
+| `dist/idea-prompts.html` | Prompts for every step in Beginner / Researcher / Expert versions, advisory score checks for Idea and Peer review, sample answers, answer check and score-over-rounds chart |
 | `dist/cases.html` | Two worked examples told as 6-card picture stories |
 | `dist/prompts.html` | All prompt templates (for advanced users) |
 
@@ -43,3 +43,4 @@ receive them. "Download my project" writes one Markdown file that can be opened 
 Test the logic from this folder:
 
     node --test tests/project-memory.test.js
+
