@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Six evidence-driven research stages with independent verification, evidence records, and human decisions.">
+<meta name="description" content="A step-by-step student guide to research ideas, literature, drafts, code, and manuscript review.">
 <title>Student Research Workflow</title>
 <link rel="stylesheet" href="styles.css">
 <link rel="stylesheet" href="guide.css">
@@ -30,41 +30,60 @@
 <link rel="stylesheet" href="theme.css?v=3">
 <script src="theme.js?v=2" defer></script>
 <script src="gallery.js?v=7" defer></script>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@500;700;800&display=swap" rel="stylesheet">
-<style>
-  .evidence-formula{padding:clamp(20px,4vw,42px);scroll-margin-top:85px}
-  .evidence-formula .ef-intro{max-width:760px;color:var(--muted);margin:8px 0 24px}
-  .ef-compare,.ef-decision{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 28px}
-  .ef-compare>div{background:var(--mint);border:1px solid var(--line);border-radius:14px;padding:18px}
-  .ef-compare strong{display:block;margin-bottom:8px}.ef-compare .ef-risk{color:#a82c22}.ef-compare .ef-good{color:#246044}
-  .ef-compare p{margin:0;line-height:1.6}
-  .ef-stages{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;list-style:none;padding:0;margin:18px 0}
-  .ef-stage{display:flex;flex-direction:column;min-width:0;border:1px solid var(--line);border-radius:16px;padding:20px;background:var(--white)}
-  .ef-stage h3{font-size:1.05rem;line-height:1.35;margin:0 0 7px}
-  .ef-n{display:inline-grid;place-items:center;width:1.65rem;height:1.65rem;margin-right:7px;border-radius:50%;background:var(--mint);color:var(--ink);font-size:.84rem;font-weight:700;flex-shrink:0}
-  .ef-agent{color:var(--muted);font-size:.83rem;font-weight:600;margin:0 0 13px}
-  .ef-action{font-weight:700;margin:0 0 8px;line-height:1.55}
-  .ef-task{font-size:.92rem;line-height:1.55;margin:0 0 16px}
-  .ef-gate{border-top:1px solid var(--line);margin-top:auto;padding-top:13px;font-size:.91rem;line-height:1.5;color:#246044}
-  .ef-gate strong{display:block;margin-bottom:4px}
-  .ef-links{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:12px;font-size:.85rem;font-weight:700}
-  .ef-links a{color:var(--green);text-decoration:underline;text-underline-offset:3px}
-  .ef-ledger{background:var(--mint);border:1px solid var(--line);border-radius:16px;padding:19px;margin:18px 0 32px;display:flex;align-items:flex-start;gap:14px}
-  .ef-ledger svg{width:27px;height:27px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.6}
-  .ef-ledger h3{margin:0 0 5px;font-size:1rem}.ef-ledger p{margin:0;color:var(--muted);line-height:1.55}
-  .ef-checks{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);gap:12px;align-items:stretch;margin:16px 0 12px}
-  .ef-checks>div{border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--white)}
-  .ef-checks strong{display:block;margin:0 0 6px}.ef-checks p{margin:0;font-size:.91rem;color:var(--muted);line-height:1.5}
-  .ef-arrow{align-self:center;text-align:center;color:var(--muted);font-weight:700}
-  .ef-decision>div{padding:12px 16px;border-radius:10px;font-size:.93rem;line-height:1.5}
-  .ef-pass{background:#e5f5e9;color:#246044}.ef-fail{background:#fae8e5;color:#9b2c22}
-  .ef-note{font-size:.9rem;color:var(--muted);line-height:1.55;margin:12px 0}
-  .ef-resources{margin-top:28px;border-top:1px solid var(--line);padding-top:20px}
-  .ef-resources summary{cursor:pointer;font-weight:700}
-  .ef-resources .skills-wrap{margin-top:15px}
-  @media(max-width:900px){.ef-stages{grid-template-columns:repeat(2,minmax(0,1fr))}}
-  @media(max-width:600px){.ef-stages,.ef-compare,.ef-decision,.ef-checks{grid-template-columns:1fr}.ef-stage{padding:17px}.ef-arrow{transform:rotate(90deg)}.ef-ledger{padding:16px}}
-  @media(prefers-color-scheme:dark){.ef-gate,.ef-compare .ef-good{color:var(--ink)}}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600;9..40,700&family=Playfair+Display:wght@500;700;800&display=swap" rel="stylesheet"><style>
+.rejection-evidence{margin:16px 0}
+.rejection-row{display:grid;grid-template-columns:clamp(76px,15vw,116px) minmax(0,1fr);gap:18px;padding:18px 0;border-top:1px solid var(--line);align-items:start}
+.rejection-row:last-child{border-bottom:1px solid var(--line)}
+.rejection-mark{display:grid;place-items:center;min-height:62px;text-align:center;color:var(--green);background:var(--mint);border-radius:12px;font:700 clamp(22px,4.4vw,34px)/1.1 var(--serif);padding:8px;overflow-wrap:anywhere}
+.rejection-card .rejection-row:last-child .rejection-mark{font-size:.86rem;font-family:inherit}
+.rejection-row h3{font-size:1rem;margin:0 0 5px}.rejection-row p{margin:0 0 5px;color:var(--muted)}.rejection-row p strong{color:var(--green)}
+.rejection-row a{font-size:.84rem;font-weight:650;color:var(--green)}
+.rejection-card>h3{margin:24px 0 8px}
+.rejection-reasons th[scope=row]{color:var(--green);white-space:normal;width:35%}
+.rejection-reasons td{overflow-wrap:anywhere}
+.rejection-card .prompt-actions{margin-top:20px}
+#how-it-works .ef-stage{height:100%}
+#how-it-works .sm-out{grid-column:3;grid-row:2}
+#how-it-works .research-action{font-weight:750;color:var(--ink)}
+#how-it-works .flow-in{margin:0}
+#how-it-works .ef-gate{margin-top:auto;padding:8px;background:var(--mint);border-radius:7px;font-size:.78rem;line-height:1.45}
+#how-it-works .research-gate-label{display:block;color:var(--green);font-weight:750;margin-bottom:3px}
+@media(max-width:420px){.rejection-row{gap:12px}.rejection-mark{min-height:58px}.rejection-reasons th,.rejection-reasons td{padding:9px 6px}}
+/* Research integrity guidance — local styles follow the existing site theme. */
+.research-guide{scroll-margin-top:85px}
+.research-guide h3{margin:24px 0 10px}
+.research-guide-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.research-guide-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.research-guide-box{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.research-guide-box h3{font-size:1rem;margin:0 0 10px}
+.research-guide-box h3 span{display:inline-grid;place-items:center;border-radius:50%;width:1.35em;height:1.35em;border:1px solid currentColor;margin-right:4px}
+.research-safe h3{color:#246044}.research-caution h3{color:#96631b}.research-stop h3{color:var(--green)}
+.research-guide-box ul{padding-left:18px;margin:0;font-size:.94rem;line-height:1.55}
+.research-guide-box li+li{margin-top:7px}
+.research-guide-links{padding-left:20px;line-height:1.65}
+.research-guide-links a{color:var(--green);font-weight:600}
+.research-table-wrap{overflow-x:auto;max-width:100%}
+.research-guide-table{width:100%;table-layout:fixed}
+.research-guide-table th,.research-guide-table td{white-space:normal!important;overflow-wrap:anywhere;vertical-align:top}
+.research-guide-table th:first-child{width:26%}
+.research-guide-table th[scope=row]{color:var(--green)}
+.research-writing-flow{list-style:none;padding:0;margin:12px auto 22px;max-width:610px}
+.research-writing-flow li{position:relative;border:1px solid var(--line);border-radius:10px;background:var(--white);padding:12px 14px;text-align:center;margin-bottom:24px}
+.research-writing-flow li:not(:last-child):after{content:"↓";position:absolute;bottom:-24px;left:50%;transform:translateX(-50%);color:var(--muted)}
+.research-writing-flow li:last-child{margin-bottom:0;background:var(--mint)}
+.research-writing-flow li span{display:block;color:var(--muted);font-size:.87rem;margin-top:4px}
+.research-checklist{border:1px solid var(--line);border-radius:12px;min-width:0;margin:12px 0;padding:16px}
+.research-checklist legend{font-weight:700;padding:0 6px}
+.research-checklist label{display:flex;align-items:flex-start;gap:9px;padding:9px 0;border-bottom:1px solid var(--line);line-height:1.45;cursor:pointer}
+.research-checklist input{flex:none;width:1.12rem;height:1.12rem;margin:3px 0 0;accent-color:var(--green)}
+.research-check-progress{display:flex;align-items:center;gap:12px;font-size:.86rem;color:var(--muted)}
+.research-check-progress progress{flex:1;min-width:0;accent-color:var(--green)}
+.research-checklist .sm-help{margin-bottom:0}
+.research-principle{padding:16px;background:var(--mint);border-radius:10px;text-align:center;margin-bottom:0}
+.rejection-reasons th[scope=row]::before{content:"× ";color:var(--green);font-weight:800}
+@media(max-width:720px){.research-guide-grid,.research-guide-pair{grid-template-columns:1fr}.research-guide-table th,.research-guide-table td{padding:8px 5px;font-size:.82rem}.research-guide-table th:first-child{width:27%}}
+[data-theme="dark"] .research-safe h3{color:#96d0ab}[data-theme="dark"] .research-caution h3{color:#f1cc82}
+
 </style>
 </head>
 <body>
@@ -75,10 +94,10 @@
 </div></header>
 <div class="shell">
   <section id="start-here" class="hero hero-claim" aria-labelledby="hero-title">
-    <h1 id="hero-title">From meaningful questions<br>to <em>verified knowledge.</em></h1>
-    <p class="hero-sub">Six evidence-driven research stages with ChatGPT or Claude. At each stage:</p>
+    <h1 id="hero-title">From research idea<br>to <em>reviewed paper.</em></h1>
+    <p class="hero-sub">Six research stages with ChatGPT or Claude. Every prompt is the same three moves:</p>
     <ol class="moves" aria-label="The three moves">
-      <li><b>1</b>Generate</li><li class="mv-arrow" aria-hidden="true">→</li><li><b>2</b>Independently verify</li><li class="mv-arrow" aria-hidden="true">→</li><li><b>3</b>Decide from evidence</li>
+      <li><b>1</b>Copy a prompt</li><li class="mv-arrow" aria-hidden="true">→</li><li><b>2</b>Attach your files</li><li class="mv-arrow" aria-hidden="true">→</li><li><b>3</b>Check the answer</li>
     </ol>
     <ul class="facts" aria-label="What is on this site">
       <li><b>6</b><span>research stages</span></li>
@@ -86,68 +105,15 @@
       <li><b>63</b><span>ready prompts</span></li>
       <li><b>$0</b><span>free, no API key</span></li>
     </ul>
-    <div class="hero-actions"><a class="button primary" href="#how-it-works">See the research formula <span aria-hidden="true">↓</span></a><a class="button hero-secondary" href="#how-to">Practice first (5 min) <span aria-hidden="true">↓</span></a></div>
+    <div class="hero-actions"><a class="button primary" href="idea-prompts.html">Get the prompts <span aria-hidden="true">→</span></a><a class="button hero-secondary" href="#how-to">Practice first (5 min) <span aria-hidden="true">↓</span></a></div>
     <figure class="hero-video">
       <button type="button" class="hv-play" data-video="vhvtOVsnYLg" data-start="120" data-title="How to Create a Full Research Paper with Claude Skills" aria-label="Play the video: How to Create a Full Research Paper with Claude Skills, starting at 2:00">
         <img src="img/video-cover.jpg" width="1280" height="720" alt="Cover of the video: One Prompt, One Paper. A ChatGPT window turns one prompt into a finished research paper with PDF, LaTeX, tables and figures.">
         <span class="hv-btn" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></svg></span>
-        <span class="hv-cap">Watch an AI-assistance demonstration</span>
+        <span class="hv-cap">Watch how it works</span>
       </button>
-      <figcaption><a href="https://www.youtube.com/watch?v=vhvtOVsnYLg&amp;t=120s" target="_blank" rel="noopener noreferrer">Open on YouTube from 2:00 ↗</a> · Demonstrates AI assistance, not independent scientific validation. Loads only when you press play.</figcaption>
+      <figcaption><a href="https://www.youtube.com/watch?v=vhvtOVsnYLg&amp;t=120s" target="_blank" rel="noopener noreferrer">Open on YouTube from 2:00 ↗</a> · Loads from YouTube only when you press play.</figcaption>
     </figure>
-  </section>
-
-  <section id="how-it-works" class="card evidence-formula" aria-labelledby="flow-title">
-    <p class="eyebrow">The research formula</p>
-    <h2 id="flow-title">Evidence-Driven Research</h2>
-    <p class="ef-intro">Research is not a paper-generation task. It is a process of creating and testing knowledge. Every stage must survive an evidence-based verification gate before the researcher advances.</p>
-    <div class="ef-compare" aria-label="Paper generation compared with scientific discovery">
-      <div><strong class="ef-risk">Paper generation</strong><p>Idea → AI-generated method → Results → Manuscript</p></div>
-      <div><strong class="ef-good">Scientific discovery</strong><p>Meaningful question → Testable hypothesis → Verified evidence → New knowledge</p></div>
-    </div>
-    <h3>Six stages, six verification gates</h3>
-    <ol class="ef-stages" aria-label="Evidence-driven research stages, in order">
-      <li class="ef-stage"><h3><span class="ef-n">1</span>Idea Discovery</h3><p class="ef-agent">Idea Discovery V5</p><p class="ef-action">Generate → Challenge → Refine</p><p class="ef-task">Identify a meaningful, feasible research question. Try to falsify the gap and hypothesis before investing resources.</p><div class="ef-gate"><strong>Verification gate</strong>Is the problem worth solving, and is there a testable question?</div><div class="ef-links"><button type="button" class="sm-copy" data-stage="idea" data-i="2" aria-label="Copy novelty attack prompt"><b>Copy check</b></button><a href="idea-prompts.html#idea">Get prompts →</a></div></li>
-      <li class="ef-stage"><h3><span class="ef-n">2</span>Literature &amp; Journal Mapping</h3><p class="ef-agent">Paper Finder</p><p class="ef-action">Search → Compare → Verify novelty</p><p class="ef-task">Search for the closest competing and contradictory work. Validate citations and map suitable journal audiences early; prestige is not a substitute for relevance.</p><div class="ef-gate"><strong>Verification gate</strong>Is the contribution distinct, substantive and relevant?</div><div class="ef-links"><button type="button" class="sm-copy" data-stage="literature" data-i="2" aria-label="Copy literature check prompt"><b>Copy check</b></button><a href="idea-prompts.html#literature">Get prompts →</a><a href="idea-prompts.html#journal">Journal mapping →</a></div></li>
-      <li class="ef-stage"><h3><span class="ef-n">3</span>Research &amp; Experimentation</h3><p class="ef-agent">Research Code Agent V5</p><p class="ef-action">Design → Implement → Test → Validate</p><p class="ef-task">Freeze a testable protocol, baselines and failure criteria before running. Test competing explanations, check leakage, record all runs and report limitations.</p><div class="ef-gate"><strong>Verification gate</strong>Is the evidence credible, reproducible and sufficient to decide the hypothesis, even if it is rejected?</div><div class="ef-links"><button type="button" class="sm-copy" data-stage="code" data-i="2" aria-label="Copy experiment audit prompt"><b>Copy check</b></button><a href="idea-prompts.html#code">Get prompts →</a><a href="idea-prompts.html#draft">Protocol plan →</a><a href="idea-prompts.html#results">Result checks →</a></div></li>
-      <li class="ef-stage"><h3><span class="ef-n">4</span>Manuscript Writing</h3><p class="ef-agent">Paper Writing Agent V2</p><p class="ef-action">Structure → Write → Verify claims</p><p class="ef-task">Build the manuscript from verified findings, including null and negative results. Trace every major claim to a source or run; narrow or remove unsupported claims.</p><div class="ef-gate"><strong>Verification gate</strong>Is every major claim supported at the stated level of certainty?</div><div class="ef-links"><button type="button" class="sm-copy" data-stage="results" data-i="2" aria-label="Copy claim check prompt"><b>Copy check</b></button><a href="idea-prompts.html#draft">Get prompts →</a><a href="idea-prompts.html#results">Results &amp; figures →</a></div></li>
-      <li class="ef-stage"><h3><span class="ef-n">5</span>Editorial &amp; Scientific Review</h3><p class="ef-agent">Beihang Referee</p><p class="ef-action">Screen → Critique → Revise</p><p class="ef-task">Run an independent scientific and editorial audit with raw evidence where available. Resolve critical and major issues or return to the appropriate research stage.</p><div class="ef-gate"><strong>Verification gate</strong>Is the research ready for external review, with no unresolved critical issue?</div><div class="ef-links"><button type="button" class="sm-copy" data-stage="review" data-i="0" aria-label="Copy referee review prompt"><b>Copy check</b></button><a href="idea-prompts.html#review">Get prompts →</a></div></li>
-      <li class="ef-stage"><h3><span class="ef-n">6</span>Journal Submission</h3><p class="ef-agent">Submission prompts</p><p class="ef-action">Match → Audit → Submit</p><p class="ef-task">Confirm journal fit, reporting, data and code availability, ethics, transparency and current submission requirements. The author makes the final submission.</p><div class="ef-gate"><strong>Verification gate</strong>Are the journal and research-integrity requirements satisfied?</div><div class="ef-links"><button type="button" class="sm-copy" data-stage="journal" data-i="2" aria-label="Copy submission audit prompt"><b>Copy check</b></button><a href="idea-prompts.html#journal">Get prompts →</a></div></li>
-    </ol>
-    <aside class="ef-ledger" aria-label="Continuous evidence and verification record">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></svg>
-      <div><h3><a href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener noreferrer">ResearchLedger</a> — continuous evidence record</h3><p>Across all six stages, record the question, source citations, protocol, data and code versions, run artifacts, claim-to-evidence links, verification findings and human decisions. Preserve failures and revisions as well as successes.</p></div>
-    </aside>
-    <h3>Separate generation from verification</h3>
-    <div class="ef-checks" aria-label="Generation, independent verification, human decision">
-      <div><strong>Generation agent</strong><p>Proposes an idea, method or scientific claim, with assumptions and evidence.</p></div>
-      <span class="ef-arrow" aria-hidden="true">→</span>
-      <div><strong>Independent verification agent</strong><p>Starts from original sources and artifacts in a fresh context, searches for contrary evidence and attempts to disprove the proposal.</p></div>
-      <span class="ef-arrow" aria-hidden="true">→</span>
-      <div><strong>Human researcher</strong><p>Checks evidence, resolves disagreements and makes the final decision.</p></div>
-    </div>
-    <div class="ef-decision"><div class="ef-pass"><strong>PASS → Continue.</strong> The researcher records the supporting evidence and remaining limitations.</div><div class="ef-fail"><strong>FAIL / UNCLEAR → Revise or abandon.</strong> Return to the relevant stage; never turn missing evidence into a claim.</div></div>
-    <p class="ef-note">Use the prompts as tools, not as proof. A second model or chat can still share the first model's blind spots; verify original sources and reproducible outputs. An AI score is advisory, not a scientific pass or a prediction of acceptance.</p>
-    <details class="ef-resources">
-      <summary>Download agents and browse the existing prompt modules</summary>
-      <p class="ef-note">The seven modules below support the six stages above. For Stage 3, use the writing module's protocol-planning prompt before code. Use its manuscript-writing prompt only after the evidence is ready. The existing ZIPs are tools; the verification gates are researcher responsibilities.</p>
-      <div class="skills-wrap">
-      <table class="skills-table">
-        <caption>Existing agent and prompt modules (use at the relevant research stage)</caption>
-        <thead><tr><th scope="col">Module</th><th scope="col">Skill file</th><th scope="col">Get the skill</th><th scope="col">Prompts</th></tr></thead>
-        <tbody>
-        <tr><th scope="row"><a href="idea-prompts.html#idea">Idea discovery</a></th><td>Idea Discovery V5</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/1-%20idea%20generation/idea-discovery-v5.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#idea">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#literature">Literature &amp; journal mapping</a></th><td>Paper Finder</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/16-Paper-Finder-Search%20(Input%201%20Paper%20%2B%20List%20of%20Your%20Favourite%20Journals%20)/paper-finder.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#literature">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#draft">Protocol &amp; manuscript writing</a></th><td>Paper Writing Agent V2</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/3-%20paper-writing/1.paper-writing-agent-V2.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#draft">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#code">Research code</a></th><td>Research Code Agent V5</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/2-%20code%20generation/research-code-agent-v5.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#code">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#results">Results &amp; claims</a></th><td>No agent needed</td><td>—</td><td><a class="button secondary tiny" href="idea-prompts.html#results">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#review">Scientific review</a></th><td>Beihang Referee</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/4-%20academic-paper-reviewer/beihang-referee-main.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#review">Get prompts</a></td></tr>
-        <tr><th scope="row"><a href="idea-prompts.html#journal">Journal &amp; submit</a></th><td>No agent needed</td><td>—</td><td><a class="button secondary tiny" href="idea-prompts.html#journal">Get prompts</a></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p class="skills-more">More skills (figures, slides, poster, grants, patent, proofs): <a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills#-whats-included" target="_blank" rel="noopener noreferrer">full list on GitHub ↗</a></p>
-    </details>
   </section>
 
   <section id="papers" class="card papers-card" aria-labelledby="papers-title">
@@ -157,31 +123,249 @@
     <div data-gallery data-open="true" data-defer="true"></div>
   </section>
 
-  <section id="get" class="card get-band" aria-labelledby="get-title">
-    <div class="get-text">
-      <p class="eyebrow">What you get</p>
-      <h2 id="get-title">Weak spots, evidence gaps and what to fix first</h2>
-      <p>Run a prompt, paste the answer here, and use the diagnostic card to locate weak spots. This made-up sample teaches the format. Scores never replace the evidence gates.</p>
-      <div class="prompt-actions"><a class="button primary" href="idea-prompts.html">Get the prompts →</a><a href="#sample">See the full sample ↓</a></div>
+  <section id="get" class="card rejection-card" aria-labelledby="get-title">
+    <p class="eyebrow">Evidence from journals</p>
+    <h2 id="get-title">Why your paper gets rejected</h2>
+    <div class="rejection-evidence" aria-label="Published rejection findings">
+      <article class="rejection-row">
+        <div class="rejection-mark">60%+</div>
+        <div><h3>Information Systems Journal, 2026</h3><p>Editors reported a desk-rejection rate above 60%, alongside concerns about out-of-scope submissions, invented references and inappropriate generative AI use.</p><a href="https://doi.org/10.1111/isj.70055" target="_blank" rel="noopener noreferrer">Wiley ↗</a></div>
+      </article>
+      <article class="rejection-row">
+        <div class="rejection-mark">898</div>
+        <div><h3>Indian Journal of Psychological Medicine, 2022</h3><p>A study of 898 rejection reports identified insufficient originality and journal-scope mismatch as the leading desk-rejection reasons. Lack of novelty accounted for <strong>46.3%</strong>; scope mismatch accounted for <strong>17.4%</strong> of desk rejections.</p><a href="https://doi.org/10.1177/0253717620965845" target="_blank" rel="noopener noreferrer">PubMed / journal article ↗</a></div>
+      </article>
+      <article class="rejection-row">
+        <div class="rejection-mark">#1</div>
+        <div><h3>Information and Software Technology, 2026</h3><p>Its analysis of 2025 desk rejections identified low novelty as the largest category. Journal-scope mismatch and inadequate or premature evaluation were also concerns.</p><a href="https://doi.org/10.1016/j.infsof.2026.108197" target="_blank" rel="noopener noreferrer">ScienceDirect ↗</a></div>
+      </article>
+      <article class="rejection-row">
+        <div class="rejection-mark">≈5%</div>
+        <div><h3>International Conference on Information Systems (ICIS), 2026</h3><p>An Information Systems Journal editorial reported that approximately 5% of 2,286 submissions were rejected for AI misuse and false or fabricated references.</p><a href="https://doi.org/10.1111/isj.70055" target="_blank" rel="noopener noreferrer">Wiley · reported in editorial ↗</a></div>
+      </article>
+      <article class="rejection-row">
+        <div class="rejection-mark">87%</div>
+        <div><h3>Nature Methods, 2026</h3><p>Approximately 87% of manuscripts submitted in 2025 were rejected without external review. Editors discuss novelty, scientific impact and serious technical deficiencies as reasons for rejection.</p><a href="https://www.nature.com/articles/s41592-026-03081-2" target="_blank" rel="noopener noreferrer">Nature Methods ↗</a></div>
+      </article>
+      <article class="rejection-row">
+        <div class="rejection-mark">30–50%</div>
+        <div><h3>Elsevier, 2015</h3><p>Elsevier reported that 30–50% of submissions were rejected before peer review and identified poor language as a major reason. This is a historical publisher report, not a current 2026 rate.</p><a href="https://www.elsevier.com/connect/5-ways-you-can-ensure-your-manuscript-avoids-the-desk-reject-pile" target="_blank" rel="noopener noreferrer">Elsevier ↗</a></div>
+      </article>
+      <article class="rejection-row">
+        <div class="rejection-mark">IEEE</div>
+        <div><h3>IEEE Access</h3><p>Its submission guidelines identify poor grammar as grounds for immediate rejection. IEEE also warns that a paper outside the journal's scope can be rejected without review. No IEEE-wide rate is claimed.</p><a href="https://ieeeaccess.ieee.org/authors/submission-guidelines/" target="_blank" rel="noopener noreferrer">IEEE Access guidelines ↗</a></div>
+      </article>
+      <article class="rejection-row">
+        <div class="rejection-mark">Editorial criteria</div>
+        <div><h3>Nature Communications</h3><p>Editors consider originality, potential impact, journal fit and conceptual or methodological advances. Reviewers examine data quality, evidence for conclusions, appropriate controls and scientific significance.</p><a href="https://www.nature.com/ncomms/submit/editorial-process" target="_blank" rel="noopener noreferrer">Editorial process ↗</a> · <a href="https://www.nature.com/ncomms/for-reviewers/writing-your-report" target="_blank" rel="noopener noreferrer">Reviewer guidelines ↗</a></div>
+      </article>
     </div>
-    <aside class="hero-card hero-card--band" aria-label="Example of the score card you get">
-      <div class="hc-top"><span class="hc-label">What you get</span><span class="hc-tag">Sample · made up</span></div>
-      <div class="hc-score"><b>58</b><span>/ 100</span><em>Promising, needs work</em></div>
-      <ul class="hc-bars" aria-label="Score by criterion">
-        <li><span>Problem importance</span><i style="--w:67%"></i><b>10/15</b></li>
-        <li><span>Evidence the gap exists</span><i class="low" style="--w:40%"></i><b>6/15</b></li>
-        <li><span>Novelty</span><i class="low" style="--w:35%"></i><b>7/20</b></li>
-        <li><span>Scientific insight</span><i style="--w:53%"></i><b>8/15</b></li>
-        <li><span>Feasibility</span><i style="--w:90%"></i><b>9/10</b></li>
-      </ul>
-      <div class="hc-fix"><strong>Fix first</strong><ol><li>Narrow the question to calendar-driven failures</li><li>Report errors by day type</li><li>Add a second library or year</li></ol></div>
-      <p class="hc-foot">Paste the AI's answer into this site and you get a card like this.</p>
-    </aside>
+    <p class="sm-help">These findings are specific to the journals and conference reported, not universal rejection rates. Nevertheless, they reveal a consistent pattern.</p>
+    <h3>The major reasons for desk rejection</h3>
+    <table class="skills-table rejection-reasons">
+      <thead><tr><th scope="col">Reason</th><th scope="col">Underlying problem</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Insufficient novelty</th><td>Merely combining or modifying existing methods without a clear intellectual contribution.</td></tr>
+        <tr><th scope="row">Limited significance</th><td>Solving a problem that matters little to the research community.</td></tr>
+        <tr><th scope="row">Journal mismatch</th><td>The contribution does not serve the journal’s readership.</td></tr>
+        <tr><th scope="row">Weak scientific rationale</th><td>The research question is poorly motivated.</td></tr>
+        <tr><th scope="row">Incomplete experiments</th><td>The evidence is inadequate for the claims.</td></tr>
+        <tr><th scope="row">Weak literature analysis</th><td>Important competing studies are overlooked.</td></tr>
+        <tr><th scope="row">Poor scientific writing</th><td>The scientific contribution is difficult to identify, or the arguments lack clarity and precision.</td></tr>
+        <tr><th scope="row">Unsupported claims</th><td>The conclusions go beyond what the data establish.</td></tr>
+        <tr><th scope="row">Lack of human scientific judgment</th><td>Unverified AI reasoning replaces the researcher’s own analysis and interpretation.</td></tr>
+        <tr><th scope="row">Research integrity</th><td>Fabricated citations, unverifiable data or inappropriate use of AI.</td></tr>
+      </tbody>
+    </table>
+    <div class="prompt-actions"><a class="button primary" href="#how-it-works">Follow the research formula →</a></div>
+  </section>
+
+  <section id="responsible-ai" class="card research-guide" aria-labelledby="responsible-ai-title">
+    <h2 id="responsible-ai-title">Use AI responsibly in research</h2>
+    <p>AI can assist scientific discovery, but it must not replace the researcher's judgment, originality or accountability.</p>
+    <div class="research-guide-grid">
+      <div class="research-guide-box research-safe">
+        <h3><span aria-hidden="true">✓</span> AI assistance</h3>
+        <ul><li>Brainstorm research ideas</li><li>Discover relevant literature</li><li>Improve language and readability</li><li>Write and debug research code</li><li>Organize the manuscript</li><li>Learn scientific and mathematical concepts</li></ul>
+      </div>
+      <div class="research-guide-box research-caution">
+        <h3><span aria-hidden="true">!</span> Human verification required</h3>
+        <ul><li>Identify research gaps and assess novelty</li><li>Design and justify methods</li><li>Validate equations, code and statistics</li><li>Check experimental results</li><li>Interpret findings</li><li>Verify citations and scientific claims</li></ul>
+      </div>
+      <div class="research-guide-box research-stop">
+        <h3><span aria-hidden="true">×</span> Never delegate to AI</h3>
+        <ul><li>Final scientific reasoning and decisions</li><li>Fabricating data, results or references</li><li>Presenting unsupported claims as facts</li><li>Concealing limitations or required AI disclosures</li><li>Uploading confidential data to unauthorized tools</li><li>Final responsibility for the manuscript</li></ul>
+      </div>
+    </div>
+    <h3>How to write your research paper with AI</h3>
+    <div class="research-table-wrap">
+      <table class="skills-table research-guide-table">
+        <thead><tr><th scope="col">Section</th><th scope="col">Your responsibility</th><th scope="col">AI's role</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Introduction</th><td>Establish the problem and motivation.</td><td>Improve presentation.</td></tr>
+          <tr><th scope="row">Literature review</th><td>Read, compare and critically evaluate papers.</td><td>Assist discovery and synthesis.</td></tr>
+          <tr><th scope="row">Methodology</th><td>Design and justify the approach.</td><td>Suggest and challenge methods.</td></tr>
+          <tr><th scope="row">Results</th><td>Produce and validate actual evidence.</td><td>Assist analysis and visualization.</td></tr>
+          <tr><th scope="row">Discussion</th><td>Explain findings and implications.</td><td>Challenge interpretations.</td></tr>
+          <tr><th scope="row">Conclusion</th><td>Draw defensible scientific conclusions.</td><td>Refine language.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3>What the evidence says</h3>
+    <div class="rejection-evidence">
+      <article class="rejection-row"><div class="rejection-mark">55% / 18%</div><div><h3>Scientific Reports, 2023</h3><p>Of 636 references examined, 55% of those generated by GPT-3.5 and 18% of those generated by GPT-4 were fabricated in this experiment. Verify each source, even when it looks plausible.</p><a href="https://doi.org/10.1038/s41598-023-41032-5" target="_blank" rel="noopener noreferrer">Scientific Reports ↗</a></div></article>
+      <article class="rejection-row"><div class="rejection-mark">43</div><div><h3>ICLR, 2026</h3><p>In a study of 43 researchers executing human- or AI-generated research ideas, the initial advantage of AI ideas diminished after implementation. Test ideas rather than relying on novelty scores alone.</p><a href="https://openreview.net/attachment?id=Fllp8l6Puy&amp;name=pdf" target="_blank" rel="noopener noreferrer">Conference paper ↗</a></div></article>
+      <article class="rejection-row"><div class="rejection-mark">6.3 / 9.3</div><div><h3>AI versus human scientific writing, 2025</h3><p>One small blinded comparison of two manuscripts found AI's clarity score higher, but its technical accuracy score lower (6.3 versus 9.3 out of 10). This illustrative study is not a universal performance estimate.</p><a href="https://pubmed.ncbi.nlm.nih.gov/40845390/" target="_blank" rel="noopener noreferrer">PubMed ↗</a></div></article>
+    </div>
+    <h3>Official publisher policies</h3>
+    <ul class="research-guide-links">
+      <li><a href="https://www.nature.com/nature-portfolio/editorial-policies/ai" target="_blank" rel="noopener noreferrer">Nature Portfolio — Artificial Intelligence policy ↗</a></li>
+      <li><a href="https://www.elsevier.com/about/policies-and-standards/generative-ai-policies-for-journals" target="_blank" rel="noopener noreferrer">Elsevier — Generative AI policies for journals ↗</a></li>
+      <li><a href="https://journals.ieeeauthorcenter.ieee.org/become-an-ieee-journal-author/publishing-ethics/guidelines-and-policies/submission-and-peer-review-policies/" target="_blank" rel="noopener noreferrer">IEEE — Submission and peer review policies ↗</a></li>
+    </ul>
+    <p class="sm-help">AI assistance alone is not grounds for rejection. Check the target journal's current rules, disclose AI use as required and document any AI tools used as part of the research methodology. Never invent evidence.</p>
+  </section>
+
+  <section id="after-ai-writes" class="card research-guide" aria-labelledby="after-ai-title">
+    <h2 id="after-ai-title">After AI writes, what must you change?</h2>
+    <p>Do not just correct grammar or try to make AI writing sound human. Revise the scientific substance.</p>
+    <div class="research-table-wrap">
+      <table class="skills-table research-guide-table research-revision-table">
+        <thead><tr><th scope="col">Section</th><th scope="col">What you must revise</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Abstract</th><td>Check every numerical result, contribution and conclusion against actual findings.</td></tr>
+          <tr><th scope="row">Introduction</th><td>Remove generic background. Strengthen the motivation, research gap and originality.</td></tr>
+          <tr><th scope="row">Literature review</th><td>Verify references, compare competing methods and add your own critical analysis.</td></tr>
+          <tr><th scope="row">Methodology</th><td>Correct assumptions, justify methodological choices and include reproducibility details.</td></tr>
+          <tr><th scope="row">Results</th><td>Check every value against experimental data. Remove unsupported interpretations.</td></tr>
+          <tr><th scope="row">Discussion</th><td>Add scientific reasoning, explain unexpected results and investigate alternative explanations.</td></tr>
+          <tr><th scope="row">Limitations</th><td>Identify genuine weaknesses, failure cases and boundaries of applicability.</td></tr>
+          <tr><th scope="row">Conclusion</th><td>Remove exaggerated claims and state exactly what the research demonstrated.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="research-guide-grid research-guide-pair">
+      <div class="research-guide-box research-stop"><h3><span aria-hidden="true">×</span> Remove</h3><ul><li>Generic statements that could apply to any paper</li><li>Repetition and unnecessary language</li><li>Unsupported claims of novelty or superiority</li><li>Unverified references and numerical results</li><li>Conclusions that exceed the evidence</li></ul></div>
+      <div class="research-guide-box research-safe"><h3><span aria-hidden="true">✓</span> Add</h3><ul><li>Original scientific arguments</li><li>Domain-specific knowledge</li><li>Critical interpretation of evidence</li><li>Reasons behind methodological decisions</li><li>Precise, authentic scientific writing</li></ul></div>
+    </div>
+    <h3>The writing workflow</h3>
+    <ol class="research-writing-flow">
+      <li><strong>Human reasoning &amp; verified evidence</strong></li>
+      <li><strong>AI-assisted first draft</strong></li>
+      <li><strong>Human scientific revision</strong><span>Correct · Challenge · Interpret · Rewrite</span></li>
+      <li><strong>Independent verification</strong><span>Claims · References · Methods · Results</span></li>
+      <li><strong>Human-approved manuscript</strong></li>
+    </ol>
+    <h3>Before submitting your paper</h3>
+    <fieldset class="research-checklist" id="research-integrity-checklist">
+      <legend>Research integrity checklist</legend>
+      <div class="research-check-progress"><progress id="research-check-progress" value="0" max="7" aria-label="Research integrity checks completed"></progress><output id="research-check-count" aria-live="polite">0 / 7 checked</output></div>
+      <label><input type="checkbox"> <span>Can I explain every scientific claim?</span></label>
+      <label><input type="checkbox"> <span>Have I read and verified the cited sources?</span></label>
+      <label><input type="checkbox"> <span>Have I challenged my own hypothesis?</span></label>
+      <label><input type="checkbox"> <span>Can someone reproduce my results?</span></label>
+      <label><input type="checkbox"> <span>Have I reported the actual limitations?</span></label>
+      <label><input type="checkbox"> <span>Have I verified all AI-assisted content?</span></label>
+      <label><input type="checkbox"> <span>Have I followed the journal's AI disclosure policy?</span></label>
+      <p id="research-check-status" class="sm-help">Resolve unchecked items before submission.</p>
+    </fieldset>
+    <p class="research-principle"><strong>Think like a scientist. Use AI like a tool. Verify like a reviewer.</strong></p>
+  </section>
+
+  <section id="how-it-works" class="flow card" aria-labelledby="flow-title">
+    <p class="eyebrow">How it works</p>
+    <h2 id="flow-title">Evidence-Driven Research</h2>
+    <p class="sm-help">Six stages, six verification gates. Press <strong>Copy</strong> to copy a verification prompt, <strong>Download agent</strong> to get the skill file, or <strong>Get prompts</strong> to open the full prompt module. Verify original evidence before advancing.</p>
+    <figure class="sysmap">
+      <ol class="sm-grid" aria-label="System overview: six evidence-driven research stages">
+        <li class="sm-cell sm-you"><div class="sm-end"><strong>You</strong><span>meaningful question + your files</span></div></li>
+      <li class="sm-cell sm-g1"><div class="ef-stage"><div class="flow-step sm-group" data-stage="idea">
+        <span class="flow-num">1</span>
+        <strong><a class="sm-title" href="#idea">Idea Discovery</a></strong><span class="sm-skill">Idea Discovery V5</span>
+        <p class="flow-in research-action">Generate → Challenge → Refine</p>
+        <p class="flow-in">Identify a meaningful, feasible research question. Try to falsify the gap and hypothesis before investing resources.</p>
+        <ol class="sm-prompts" aria-label="Novelty attack"><li><em>Novelty attack</em><button type="button" class="sm-copy" data-stage="idea" data-i="2" aria-label="Copy novelty attack prompt"><b>Copy</b></button></li></ol>
+        <div class="ef-gate"><span class="research-gate-label">Verification gate</span>Is the problem worth solving, and is there a testable question?</div>
+        <div class="sm-actions"><a class="sm-dl" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/1-%20idea%20generation/idea-discovery-v5.zip" rel="noopener" title="idea-discovery-v5.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Download agent (.zip)</span><small>0.15 MB</small></a><a class="sm-open" href="idea-prompts.html#idea">Get prompts →</a></div>
+      </div></div></li>
+      <li class="sm-cell sm-g2"><div class="ef-stage"><div class="flow-step sm-group" data-stage="literature">
+        <span class="flow-num">2</span>
+        <strong><a class="sm-title" href="#literature">Literature &amp; Journal Mapping</a></strong><span class="sm-skill">Paper Finder</span>
+        <p class="flow-in research-action">Search → Compare → Verify novelty</p>
+        <p class="flow-in">Search for the closest competing and contradictory work. Validate citations and map suitable journal audiences early; prestige is not a substitute for relevance.</p>
+        <ol class="sm-prompts" aria-label="Literature check"><li><em>Literature check</em><button type="button" class="sm-copy" data-stage="literature" data-i="2" aria-label="Copy literature check prompt"><b>Copy</b></button></li></ol>
+        <div class="ef-gate"><span class="research-gate-label">Verification gate</span>Is the contribution distinct, substantive and relevant?</div>
+        <div class="sm-actions"><a class="sm-dl" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/16-Paper-Finder-Search%20(Input%201%20Paper%20%2B%20List%20of%20Your%20Favourite%20Journals%20)/paper-finder.zip" rel="noopener" title="paper-finder.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Download agent (.zip)</span><small>0.02 MB</small></a><a class="sm-open" href="idea-prompts.html#literature">Get prompts →</a><a class="sm-open" href="idea-prompts.html#journal">Journal mapping →</a></div>
+      </div></div></li>
+      <li class="sm-cell sm-g3"><div class="ef-stage"><div class="flow-step sm-group" data-stage="code">
+        <span class="flow-num">3</span>
+        <strong><a class="sm-title" href="#code">Research &amp; Experimentation</a></strong><span class="sm-skill">Research Code Agent V5</span>
+        <p class="flow-in research-action">Design → Implement → Test → Validate</p>
+        <p class="flow-in">Freeze a testable protocol, baselines and failure criteria before running. Test competing explanations, check leakage, record all runs and report limitations.</p>
+        <ol class="sm-prompts" aria-label="Experiment audit"><li><em>Experiment audit</em><button type="button" class="sm-copy" data-stage="code" data-i="2" aria-label="Copy experiment audit prompt"><b>Copy</b></button></li></ol>
+        <div class="ef-gate"><span class="research-gate-label">Verification gate</span>Is the evidence credible, reproducible and sufficient to decide the hypothesis, even if it is rejected?</div>
+        <div class="sm-actions"><a class="sm-dl" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/2-%20code%20generation/research-code-agent-v5.zip" rel="noopener" title="research-code-agent-v5.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Download agent (.zip)</span><small>0.12 MB</small></a><a class="sm-open" href="idea-prompts.html#code">Get prompts →</a><a class="sm-open" href="idea-prompts.html#draft">Protocol plan →</a><a class="sm-open" href="idea-prompts.html#results">Result checks →</a></div>
+      </div></div></li>
+      <li class="sm-cell sm-g4"><div class="ef-stage"><div class="flow-step sm-group" data-stage="draft">
+        <span class="flow-num">4</span>
+        <strong><a class="sm-title" href="#draft">Manuscript Writing</a></strong><span class="sm-skill">Paper Writing Agent V2</span>
+        <p class="flow-in research-action">Structure → Write → Verify claims</p>
+        <p class="flow-in">Build the manuscript from verified findings, including null and negative results. Trace every major claim to a source or run; narrow or remove unsupported claims.</p>
+        <ol class="sm-prompts" aria-label="Claim check"><li><em>Claim check</em><button type="button" class="sm-copy" data-stage="results" data-i="2" aria-label="Copy claim check prompt"><b>Copy</b></button></li></ol>
+        <div class="ef-gate"><span class="research-gate-label">Verification gate</span>Is every major claim supported at the stated level of certainty?</div>
+        <div class="sm-actions"><a class="sm-dl" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/3-%20paper-writing/1.paper-writing-agent-V2.zip" rel="noopener" title="1.paper-writing-agent-V2.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Download agent (.zip)</span><small>0.06 MB</small></a><a class="sm-open" href="idea-prompts.html#draft">Get prompts →</a><a class="sm-open" href="idea-prompts.html#results">Results &amp; figures →</a></div>
+      </div></div></li>
+      <li class="sm-cell sm-g5"><div class="ef-stage"><div class="flow-step sm-group" data-stage="review">
+        <span class="flow-num">5</span>
+        <strong><a class="sm-title" href="#review">Editorial &amp; Scientific Review</a></strong><span class="sm-skill">Beihang Referee</span>
+        <p class="flow-in research-action">Screen → Critique → Revise</p>
+        <p class="flow-in">Run an independent scientific and editorial audit with raw evidence where available. Resolve critical and major issues or return to the appropriate research stage.</p>
+        <ol class="sm-prompts" aria-label="Referee review"><li><em>Referee review</em><button type="button" class="sm-copy" data-stage="review" data-i="0" aria-label="Copy referee review prompt"><b>Copy</b></button></li></ol>
+        <div class="ef-gate"><span class="research-gate-label">Verification gate</span>Is the research ready for external review, with no unresolved critical issue?</div>
+        <div class="sm-actions"><a class="sm-dl" href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/4-%20academic-paper-reviewer/beihang-referee-main.zip" rel="noopener" title="beihang-referee-main.zip"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0 4-4m-4 4-4-4M5 19h14"/></svg><span>Download agent (.zip)</span><small>4.23 MB</small></a><a class="sm-open" href="idea-prompts.html#review">Get prompts →</a></div>
+      </div></div></li>
+      <li class="sm-cell sm-g6"><div class="ef-stage"><div class="flow-step sm-group" data-stage="journal">
+        <span class="flow-num">6</span>
+        <strong><a class="sm-title" href="#journal">Journal Submission</a></strong><span class="sm-skill">Submission prompts</span>
+        <p class="flow-in research-action">Match → Audit → Submit</p>
+        <p class="flow-in">Confirm journal fit, reporting, data and code availability, ethics, transparency and current submission requirements. The author makes the final submission.</p>
+        <ol class="sm-prompts" aria-label="Submission audit"><li><em>Submission audit</em><button type="button" class="sm-copy" data-stage="journal" data-i="2" aria-label="Copy submission audit prompt"><b>Copy</b></button></li></ol>
+        <div class="ef-gate"><span class="research-gate-label">Verification gate</span>Are the journal and research-integrity requirements satisfied?</div>
+        <div class="sm-actions"><a class="sm-open" href="idea-prompts.html#journal">Get prompts →</a></div>
+      </div></div></li>
+        <li class="sm-cell sm-out"><div class="sm-end sm-end-out"><strong>Output</strong><span>verified knowledge, research record, reviewed paper</span></div></li>
+        <li class="sm-note sm-loop1">↺ <b>Verification:</b> pass → continue; fail or unclear → revise or abandon.</li>
+        <li class="sm-note sm-loop2"><b><a href="https://github.com/raja21068/ResearchLedger" target="_blank" rel="noopener noreferrer">ResearchLedger</a>:</b> continuous evidence and verification records across all six stages.</li>
+      </ol>
+      <figcaption><strong>Scientific discovery:</strong> meaningful question → testable hypothesis → verified evidence → new knowledge. An AI score is advisory, not evidence. Report negative results and limitations; never promote unsupported claims.</figcaption>
+    </figure>
+    <ul class="sm-cards">
+      <li><span class="sm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><h3>Generation agent</h3><p>Proposes an idea, a method or a scientific claim.</p></li>
+      <li><span class="sm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg></span><h3>Independent verification agent</h3><p>Searches for contrary evidence and tries to disprove the proposal.</p></li>
+      <li><span class="sm-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM4 21v-2a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v2"/></svg></span><h3>Human researcher</h3><p>Examines the evidence and makes the final decision: continue, revise or abandon.</p></li>
+    </ul>
+    <p class="sm-help">The seven prompt modules support these six research stages. Use the protocol-planning prompts before experimentation, and write the manuscript only after verifying the findings.</p>
+    <div class="skills-wrap">
+      <table class="skills-table">
+        <caption>Skill file and prompts for each module</caption>
+        <thead><tr><th scope="col">Module</th><th scope="col">Skill file</th><th scope="col">Get the skill</th><th scope="col">Prompts</th></tr></thead>
+        <tbody>
+        <tr><th scope="row"><a href="idea-prompts.html#idea">Idea discovery</a></th><td>Idea Discovery V5</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/1-%20idea%20generation/idea-discovery-v5.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#idea">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#literature">Literature &amp; journal mapping</a></th><td>Paper Finder</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/16-Paper-Finder-Search%20(Input%201%20Paper%20%2B%20List%20of%20Your%20Favourite%20Journals%20)/paper-finder.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#literature">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#draft">Protocol &amp; manuscript</a></th><td>Paper Writing Agent V2</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/3-%20paper-writing/1.paper-writing-agent-V2.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#draft">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#code">Research code</a></th><td>Research Code Agent V5</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/2-%20code%20generation/research-code-agent-v5.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#code">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#results">Results &amp; claims</a></th><td>No agent needed</td><td>—</td><td><a class="button secondary tiny" href="idea-prompts.html#results">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#review">Scientific review</a></th><td>Beihang Referee</td><td><a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills/raw/main/4-%20academic-paper-reviewer/beihang-referee-main.zip" target="_blank" rel="noopener noreferrer">Download ↗</a></td><td><a class="button secondary tiny" href="idea-prompts.html#review">Get prompts</a></td></tr>
+        <tr><th scope="row"><a href="idea-prompts.html#journal">Journal &amp; submit</a></th><td>No agent needed</td><td>—</td><td><a class="button secondary tiny" href="idea-prompts.html#journal">Get prompts</a></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="skills-more">More skills (figures, slides, poster, grants, patent, proofs): <a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills#-whats-included" target="_blank" rel="noopener noreferrer">full list on GitHub ↗</a></p>
   </section>
 
   <section id="sample" class="card sample" aria-labelledby="sample-title">
     <p class="eyebrow">What you get</p>
-    <h2 id="sample-title">This is what an advisory score looks like</h2>
+    <h2 id="sample-title">This is what a scored answer looks like</h2>
     <p class="sample-lead">You paste the AI's answer into the site and see its score, its weak spots and what to fix first. <strong>This one is a made-up sample</strong> (a library-visits project), shown to teach the format.</p>
     <div id="sample-view" class="sample-view" aria-live="polite"><p class="sample-loading">Loading the sample…</p></div>
     <div class="prompt-actions"><a class="button primary" href="idea-prompts.html#idea">Try it with your own idea →</a><a href="demo/sample-idea-review.md">Read the full sample answer</a></div>
@@ -192,7 +376,7 @@
       <div class="progress-head"><strong>Prompt modules</strong><span id="progress-text">0 / 7</span></div>
       <progress id="progress" max="7" value="0" aria-label="Prompt modules completed"></progress>
       <nav id="stage-nav" aria-label="Research prompt modules"></nav>
-      <p class="local-note">Module completion is saved in this browser; it does not certify a research-stage gate.</p>
+      <p class="local-note">Module progress is saved in this browser; the researcher decides whether a verification gate passes.</p>
       <a class="side-library" href="idea-prompts.html">Get ready prompts →</a><a class="side-library" href="cases.html">Open the worked examples →</a>
     </aside>
     <div class="content">
@@ -278,12 +462,32 @@
   </main>
   <section id="final-cta" class="final-cta" aria-labelledby="final-title">
     <h2 id="final-title">Ready to start?</h2>
-    <p>Choose a research stage, use the relevant prompts, verify the evidence independently, and decide whether to continue.</p>
+    <p>Pick your step, copy a prompt, and check the answer.</p>
     <div class="prompt-actions"><a class="button primary" href="idea-prompts.html">Get the prompts →</a><a class="button secondary" href="#how-to">Practice first (5 min)</a></div>
   </section>
 
   <footer>Student Research Workflow <a href="https://github.com/raja21068/claude-chatgpt-academic-research-skills" target="_blank" rel="noopener noreferrer">Source repository ↗</a></footer>
 </div>
+<script>
+(function () {
+  const checklist = document.getElementById('research-integrity-checklist');
+  if (!checklist) return;
+  const boxes = Array.from(checklist.querySelectorAll('input[type="checkbox"]'));
+  const progress = document.getElementById('research-check-progress');
+  const count = document.getElementById('research-check-count');
+  const status = document.getElementById('research-check-status');
+  function render() {
+    const completed = boxes.filter(box => box.checked).length;
+    progress.value = completed;
+    count.textContent = completed + ' / ' + boxes.length + ' checked';
+    status.textContent = completed === boxes.length ?
+      'Checklist completed. Proceed to independent scientific review.' :
+      'Resolve unchecked items before submission.';
+  }
+  checklist.addEventListener('change', render);
+  render();
+})();
+</script>
 </body>
 </html>
 
