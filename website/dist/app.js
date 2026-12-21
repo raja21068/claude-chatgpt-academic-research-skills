@@ -40,7 +40,7 @@ function renderProgress() {
 function updateCompletion() {
   const button = byId("complete");
   const isComplete = completed.has(activeStage.id);
-  button.textContent = isComplete ? "✓ Complete · undo" : "Mark stage complete";
+  button.textContent = isComplete ? "✓ Complete · undo" : "Mark module complete";
   button.setAttribute("aria-pressed", String(isComplete));
 }
 
@@ -52,12 +52,12 @@ function renderLesson(stage) {
     '<a href="' + link.url + '"' + (!link.url.startsWith('https://') ? '' : ' target="_blank" rel="noopener noreferrer"') + '>' + link.label + ' ↗</a>'
   ).join("");
   lesson.innerHTML = `
-    <p class="eyebrow">Stage ${index + 1} of ${stages.length}</p>
+    <p class="eyebrow">Prompt module ${index + 1} of ${stages.length}</p>
     <h2 id="lesson-title">${stage.title}</h2>
     <p class="intro">${stage.intro}</p>
     <p class="lesson-get"><strong>You'll get:</strong> ${stage.output}</p>
     <div class="skill"><strong>${stage.skill || "No agent needed"}</strong>${skillLinks}</div>
-    <p class="level-link"><a class="button primary" href="idea-prompts.html#${stage.id}">Get ready prompts for this step →</a></p>
+    <p class="level-link"><a class="button primary" href="idea-prompts.html#${stage.id}">Get ready prompts for this module →</a></p>
     <div class="lesson-columns">
       <div><h3>What you need</h3><ul>${stage.inputs.map((item) => "<li>" + item + "</li>").join("")}</ul></div>
       <div><h3>What to do</h3><ol>${stage.steps.map((item) => "<li>" + item + "</li>").join("")}</ol></div>
@@ -78,7 +78,7 @@ function renderLesson(stage) {
       <div class="stage-actions">
         ${back ? '<a href="#' + back.id + '" class="button secondary">← Previous</a>' : ""}
         <a href="idea-prompts.html#${stage.id}" class="button secondary">Get prompts →</a>
-        ${next ? '<a href="#' + next.id + '" class="button primary">Next stage →</a>' : ""}
+        ${next ? '<a href="#' + next.id + '" class="button primary">Next module →</a>' : ""}
       </div>
     </div>`;
   byId("complete").addEventListener("click", () => {
@@ -193,3 +193,4 @@ navigation.addEventListener("click", (event) => {
   if (link?.hash === location.hash) lesson.scrollIntoView();
 });
 handleLocation(true);
+

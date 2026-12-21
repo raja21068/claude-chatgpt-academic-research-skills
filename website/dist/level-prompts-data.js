@@ -36,17 +36,17 @@ const step = (title, icon, chip, line, attach, attachB, prompts, get, extra) =>
 const LEVEL_STAGES = [
   // ───────────────────────── 1. IDEA ─────────────────────────
   {
-    id: "idea", nav: "1 · Idea", title: "Generate → Score → Attack, then loop",
+    id: "idea", nav: "Idea discovery", title: "Generate → Challenge → Refine",
     skill: "Idea Discovery V5",
     bLabel: "What you have (time, data, computer)",
     aHolder: "e.g. Forecasting how many students will visit the campus library tomorrow",
     bHolder: "e.g. 4 weeks, daily visit counts for 2 years, one laptop",
     exA: "Forecasting next-day visits to a campus library",
     exB: "4 weeks; 2 years of daily visit counts; the academic calendar; a laptop",
-    loop: "Loop prompts 2 → 3 → 4 until the idea passes: total 80+ /100, novelty 14+ /20, no paper that already does it, and no Fatal criticism. If a fatal problem cannot be fixed, kill the idea and go back to prompt 1.",
+    loop: "Use prompts 2–4 to diagnose weaknesses, search for contrary evidence and revise. Score thresholds are advisory only; the human researcher decides from verified evidence. Abandon an idea if a fatal problem cannot be fixed.",
     gate: {
-      title: "Loop gate: pass, loop again, or kill?",
-      intro: "Type the numbers from prompts 2 and 3 of this round.",
+      title: "Advisory score check — not a research gate",
+      intro: "Enter the scores as diagnostics, then independently verify significance, novelty evidence, testability and feasibility.",
       fields: [
         {id: "total", label: "Total score (out of 100)", max: 100},
         {id: "nov", label: "Novelty score (out of 20)", max: 20},
@@ -54,7 +54,7 @@ const LEVEL_STAGES = [
       ],
       check: "The attack found a paper that already does my idea",
       pass: (v) => v.total >= 80 && v.nov >= 14 && v.fatal === 0 && !v.check,
-      passText: "PASS. Run prompt 4 to get the Final Idea Brief with the topic-trend check, then go to step 2.",
+      passText: "Advisory thresholds met. Verify the evidence yourself before deciding whether to continue to literature mapping.",
       failText: "LOOP AGAIN. Run prompt 4 to revise (or kill), then score and attack the new version.",
       finalStep: 3, loopTo: 1
     },
@@ -114,7 +114,7 @@ ${U.reviewerAttack}`,
 My topic: {A}
 My resources: {B}
 
-Decide with this gate: PASS only if the latest total score is at least 80/100, the novelty score is at least 14/20, the novelty attack found no direct prior-work collision, and no Fatal criticism is open. Otherwise answer REVISE (give the complete revised idea; I will score and attack it again) or KILL (I go back to generating ideas).
+Use the latest scores only as advisory diagnostics (80/100 total and 14/20 novelty are suggested review thresholds). Recommend PASS only if the problem significance, candidate gap, testability and feasibility are supported by independently checked evidence, no fatal criticism remains, and the scope of novelty is defensible. Otherwise recommend REVISE or KILL, and provide the contrary evidence and uncertainty. The human researcher makes the final decision; never equate the absence of found prior work with proved novelty.
 
 If the verdict is PASS, finish with a FINAL IDEA BRIEF:
 - title, research question, central hypothesis and null hypothesis
@@ -130,26 +130,26 @@ If the verdict is PASS, finish with a FINAL IDEA BRIEF:
 
   // ───────────────────────── 2. BENCHMARK PAPER ─────────────────────────
   {
-    id: "literature", nav: "2 · Benchmark paper", title: "Find 2 benchmark papers → Learn → Review the literature",
+    id: "literature", nav: "Literature & journal mapping", title: "Search → Compare → Verify novelty",
     skill: "Paper Finder",
     bLabel: "Your field and journals you like",
     aHolder: "Your topic (a saved idea brief is added automatically)",
     bHolder: "e.g. medical image analysis; journals I read; open access preferred",
     exA: "Do academic-calendar features (exams, holidays) improve next-day library visit forecasts over a same-weekday baseline?",
     exB: "Forecasting and information systems journals; last 3 years",
-    loop: "A benchmark paper already does your idea? Go back to step 1 and revise it. Otherwise keep the two PDFs: step 3 uses them.",
+    loop: "If closest work undermines the claimed gap, return to idea discovery. Keep verified sources, compare the contribution and provisionally map suitable journals before designing experiments.",
     steps: [
-      step("Find 2 benchmark papers", "search", "You get: 2 checked papers, IF > 10", "Recent, top-ranked, closely related papers to measure your paper against.",
+      step("Find 2 benchmark papers", "search", "You get: closest verified benchmarks", "Select the strongest relevant competitors, regardless of venue prestige.",
         "Your Final Idea Brief or current draft. Optional: your list of favourite journals and the Paper Finder skill. Turn on web search.",
         "Attach your idea brief and turn on web search.",
         levels(`My paper / idea: {A}
 My field and journals: {B}
 
-I want a benchmark paper for this paper so that I can evaluate it, use it as a reference, and increase my paper's quality fully rather than with cosmetic refinements. Make sure it is from a rank-1 journal with impact factor above 10, has a great structure, is closely related to my paper so that it does not divert from what I am doing, and is recent.
+Find the work most likely to make my proposed contribution non-novel, including older foundational papers, recent preprints and adjacent fields. Prioritize substantive similarity and methodological relevance, not journal rank or impact factor.
 
-Find the 2 best such benchmark papers. For each give: title, authors, year, journal, DOI or link, impact factor with its year and source, rank or quartile, why it is closely related, and what makes its structure strong. If you cannot verify an impact factor or rank, write "unverified". If fewer than 2 papers meet every condition, say so and show the closest ones with the condition each one fails.`,
+Identify at least two closest competitors if available. For each give: title, authors, year, venue, DOI or link, the exact overlapping mechanism/question, verified source location, distinction and limitations. Mark anything not directly verified. Also suggest three provisional journal audiences based on scope and recent related papers; verify official journal pages and avoid unsupported metrics.`,
           "- Also list 5 rejected candidates with the reason for rejecting each."),
-        gets("2 benchmark papers with links", "Impact factor and rank with source", "Why each fits your paper")),
+        gets("2 benchmark papers with links", "Verified bibliographic sources and provisional journal fit", "Why each fits your paper")),
       step("What to copy, learn and refine", "table", "You get: upgrade plan", "Turn the benchmark papers into foundational changes, not cosmetics.",
         "The two benchmark PDFs and your idea brief or current draft.",
         "Attach both benchmark papers and your idea or draft.",
@@ -175,7 +175,7 @@ Field and journals: {B}
 
 1. Search the exact mechanism, synonyms, older names for the problem, adjacent fields and recent preprints. Show a search log: source, query, date, hits, kept.
 2. Return the closest papers in a table: title | year | venue | DOI or link | method | data | overlap with my idea | read as full text or abstract.
-3. Write the Related Work section, grouped by theme, comparing rather than listing, ending with the gap.
+3. Compare the strongest competitors, including findings that undermine my gap. Provide a novelty matrix with source locations, alternative explanations and an explicitly provisional synthesis of what remains open. Do not write a definitive gap claim when evidence is insufficient.
 4. Give BibTeX with DOI or URL for every cited paper and list claims that still need checking.`,
           "- List every sentence that makes a factual claim about another paper, with the location that supports it."),
         gets("Search log", "Closest-paper table", "Related work + BibTeX"))
@@ -184,16 +184,16 @@ Field and journals: {B}
 
   // ───────────────────────── 3. FIRST DRAFT (FORMATTING STYLE) ─────────────────────────
   {
-    id: "draft", nav: "3 · First draft", title: "Final idea + benchmark paper + writing agent → first draft",
+    id: "draft", nav: "Protocol & manuscript", title: "Plan before testing; write only from verified evidence",
     skill: "Paper Writing Agent V2",
     bLabel: "Target format (template, length)",
     aHolder: "Your topic (saved results from steps 1 and 2 are added automatically)",
     bHolder: "e.g. Elsevier LaTeX template; about 15 pages + supplement",
     exA: "Event-aware library visit forecasting: same-weekday baseline vs lag model vs lag + calendar model; MAE per day type",
     exB: "Journal article, LaTeX, about 15 pages + supplement",
-    loop: "Draft differs a lot from the benchmark's standard? Run prompt 2 again with the gaps listed. Then freeze the experiment plan and go to step 4.",
+    loop: "Use prompts 1 and 3 before Stage 3 experimentation. Return to prompt 2 in Stage 4 only after validated results and claim–evidence records are available. A writing template is not evidence.",
     steps: [
-      step("Blueprint from the benchmark", "list", "You get: section, figure and table plan", "Decide what each section, figure and table must do before writing.",
+      step("Blueprint from the benchmark", "list", "You get: section, figure and table plan", "Plan the protocol and contribution-to-evidence map before any experiments; do not draft findings.",
         "Final Idea Brief, upgrade plan and related work from steps 1–2, the benchmark PDFs, and the Paper Writing Agent V2 skill.",
         "Attach your idea brief, the benchmark papers and the writing agent file.",
         levels(`Follow the attached Paper Writing Agent instructions. The benchmark paper(s) are attached.
@@ -207,7 +207,7 @@ Make a blueprint of my paper that follows the benchmark's style:
 4. Likely reviewer objections and where the paper answers each.`,
           "- Add a notation table and a word budget per section."),
         gets("Section plan", "Figure and table plan", "Contribution → evidence map")),
-      step("Write the first draft", "doc", "You get: draft in the benchmark's style", "Your formatting-style prompt: idea + benchmark paper + writing agent.",
+      step("Write the evidence-backed manuscript", "doc", "You get: supported manuscript", "Run only after Stage 3 evidence is validated and the claim–evidence map is available.",
         "Same chat. The benchmark PDF(s), the writing agent, your .bib, and any results or review comments you already have.",
         "Keep the benchmark paper and writing agent attached.",
         levels(`My idea: {A}
@@ -217,12 +217,12 @@ Let's refine the paper we have so far using the agents. I have already provided 
 
 Also do a heavy literature review for this. Tackle each and every peer-review comment that has been provided, and close them completely rather than leaving leaks. Match the reference paper's standard exactly, but for my paper's content.
 
-Boundaries: follow the reference's structure and standard but never copy its sentences, figures or data. Where a result does not exist yet, keep the table cell or plot empty and write [pending]. If there are no review comments yet, skip that part.`,
+Evidence gate: use only verified literature and observed or explicitly labeled simulated results from the supplied artifacts. Trace every major claim to a source or run ID; record limitations and negative findings. If evidence is unavailable, flag the claim and remove or narrow it rather than filling gaps. Any planning-only text must be clearly labeled as a protocol, never a completed study. Follow the reference structure without copying its sentences, figures or data.`,
           "- Output compilable LaTeX and list anything that would not compile.\n- Include a full experimental protocol: datasets, splits, baselines at equal budget, metrics, statistical tests, and what is frozen before testing."),
         gets("Complete draft file", "Figures and tables in the benchmark's style", "[pending] wherever results are missing"),
         {sample: `<table><caption>Table 1. Forecast error by day type (pending)</caption><thead><tr><th>Model</th><th>MAE normal days</th><th>MAE exam days</th></tr></thead><tbody><tr><td>Same-weekday baseline</td><td>[pending]</td><td>[pending]</td></tr><tr><td>Lag + calendar</td><td>[pending]</td><td>[pending]</td></tr></tbody></table><p class="hint">Sample, made up to show the format.</p>`}),
-      step("Experiment and ablation plan", "check", "You get: YAML plan for the code step", "Turn the draft into an executable plan before writing code.",
-        "Same chat, with the draft.",
+      step("Experiment and ablation plan", "check", "You get: YAML plan for the code step", "Define and freeze an executable protocol and failure criteria before writing code (use this prompt before manuscript writing).",
+        "Attach the verified idea brief, literature comparison, available data and planned research question; no completed manuscript is required.",
         "Nothing to attach.",
         levels(`My idea: {A}
 
@@ -238,14 +238,14 @@ Add today's date, the data split, random seeds, the statistical test, and what r
 
   // ───────────────────────── 4. CODE ─────────────────────────
   {
-    id: "code", nav: "4 · Code", title: "Generate code → Debug → Audit",
+    id: "code", nav: "Research & experimentation", title: "Design → Implement → Test → Validate",
     skill: "Research Code Agent V5",
     bLabel: "Language, environment and data",
     aHolder: "Your topic (a saved experiment plan is added automatically)",
     bHolder: "e.g. Python 3.11, one GPU, data/ folder with train and test files",
     exA: "Compare same-weekday baseline, lag model and lag + calendar model on a chronological split; MAE per day type",
     exB: "Python 3.11, pandas + scikit-learn, laptop, data/visits.csv, data/calendar.csv",
-    loop: "A check failed? Use prompt 2 with the exact error, then run prompt 3 again. When the audit passes, go to step 5.",
+    loop: "Before running, freeze the protocol and failure criteria. If a check fails, correct it and rerun the audit. Validate results independently and report null or negative results; a working script is not scientific evidence by itself.",
     steps: [
       step("Generate the research code", "code", "You get: runnable, modular code", "The code agent checks for missing information first, then writes the code.",
         "Experiment plan, the Research Code Agent V5 skill, a data sample, and any existing code.",
@@ -282,7 +282,8 @@ Environment: {B}
 
 1. Pass / fail / unclear with file:line evidence for: split correctness, leakage, metric implementation, seeds and determinism, baseline fairness, saved configuration per run.
 2. Claim-evidence-code map: each planned claim → experiment → file → output artifact.
-3. Verdict: ready or not ready, with the blocking items.
+3. Attempt to disprove the hypothesis with prespecified falsification tests, meaningful baselines and competing explanations. Inspect actual run artifacts, uncertainty and failure cases; distinguish any post-hoc changes.
+4. Verdict: evidence sufficient, insufficient or not assessable, with blockers, source locations and what would change the conclusion. A negative hypothesis result can still be scientifically valuable.
 
 Report only checks you actually ran.`,
           "- Recompute one metric by hand on a tiny example and compare."),
@@ -293,14 +294,14 @@ Report only checks you actually ran.`,
 
   // ───────────────────────── 5. RESULTS ─────────────────────────
   {
-    id: "results", nav: "5 · Results", title: "Tables & figures → Interpret → Check numbers",
+    id: "results", nav: "Results & claims", title: "Trace artifacts → Interpret → Verify claims",
     skill: "",
     bLabel: "Result files and run IDs",
     aHolder: "Short description of the paper (or paste the draft abstract)",
     bHolder: "e.g. runs/2026-11-10_a1/metrics.csv, predictions.csv, config.yaml",
     exA: "Library visit forecasting paper; draft from step 3 with results pending",
     exB: "runs/main/metrics.csv, runs/main/predictions.csv, runs/ablation/*.csv",
-    loop: "Audit found a mismatch? Fix the text or re-run the code, then audit again. When every claim traces to a file, go to step 6.",
+    loop: "Audit findings before drafting and again after writing. Correct or narrow mismatched claims, retain negative findings and disclose uncertainty; the researcher decides whether the evidence supports the conclusion.",
     steps: [
       step("Make tables & figures", "chart", "You get: tables + plotting code", "Every number comes from a saved file, never typed by hand.",
         "Your metrics and prediction files, the draft's empty tables, and the benchmark paper for figure style.",
@@ -330,7 +331,7 @@ Then write the Results and Discussion sections and update the Abstract and Concl
         levels(`Audit all quantitative claims in my paper ({A}) against: {B}
 
 Table: location | claim | value in text | source file and run ID | value in file | match?
-Then list overstated claims and how to fix them, and planned analyses missing from the paper.`),
+Extend the audit to every major qualitative and quantitative claim, including novelty, causal and generalization claims. Use exact source or run locations. Mark unsupported claims as FLAGGED and recommend removal, narrowing or additional evidence. Then list missing analyses and remaining uncertainty.`),
         gets("VERIFIED / MISMATCH table", "Overclaims and fixes", "Missing analyses"),
         {sample: `<table><thead><tr><th>Where</th><th>Claim</th><th>File</th><th>Match</th></tr></thead><tbody><tr><td>Abstract</td><td>"18% lower error on exam days"</td><td>runs/main/metrics.csv</td><td>✗ file says 14%</td></tr></tbody></table><p class="hint">Illustrative example made up for teaching.</p>`})
     ]
@@ -338,24 +339,24 @@ Then list overstated claims and how to fix them, and planned analyses missing fr
 
   // ───────────────────────── 6. REVIEW (most important) ─────────────────────────
   {
-    id: "review", nav: "6 · Peer review", title: "One referee prompt, repeated in a new temporary chat",
+    id: "review", nav: "Editorial & scientific review", title: "Screen → Critique → Revise",
     skill: "Beihang Referee",
     bLabel: "Target journal or review focus",
     aHolder: "Paper title (attach the full PDF in the chat)",
     bHolder: "e.g. a journal name; focus on methods and evaluation",
     exA: "When the Calendar Breaks the Forecast: Event-Aware Library Visit Prediction",
     exB: "An education-data journal; focus on evaluation and claims",
-    loop: "Most important step. Fix the issues, then run this same prompt again in a new temporary chat, so each round acts as a different reviewer. Stop at 7.5 /10 or higher with no critical issue open.",
+    loop: "Use a fresh verification context and primary sources/artifacts. Fix scientific and editorial issues at the appropriate stage. A second chat may share blind spots; the researcher checks evidence and decides readiness, not a numerical score.",
     gate: {
-      title: "Loop gate: ready, or one more review round?",
+      title: "Advisory review score — not submission clearance",
       intro: "Type the numbers from the newest review. An AI rating is an opinion, not proof of quality.",
       fields: [
         {id: "rating", label: "Overall rating (out of 10)", max: 10},
         {id: "critical", label: "Critical issues still open", max: 99}
       ],
       pass: (v) => v.rating >= 7.5 && v.critical === 0,
-      passText: "READY. Check the strongest remaining comments yourself, then go to step 7 (Journal).",
-      failText: "ONE MORE ROUND. Fix every issue (step 3, prompt 2 with the review attached), then run the referee prompt again in a new temporary chat.",
+      passText: "Advisory thresholds met. Independently verify critical and major closure evidence and journal fit before deciding whether to submit.",
+      failText: "Review the issues, return to the relevant research stage and rerun the independent audit. Do not use cosmetic rewriting to resolve missing evidence.",
       loopTo: 0
     },
     steps: [
@@ -377,14 +378,14 @@ Evaluate and rate this paper out of 10 on 20+ categories. End with one overall r
 
   // ───────────────────────── 7. JOURNAL & SUBMIT ─────────────────────────
   {
-    id: "journal", nav: "7 · Journal & submit", title: "Pick the best home → Fit the paper → Audit → Submit",
+    id: "journal", nav: "Journal submission", title: "Match → Audit → Submit",
     skill: "",
     bLabel: "Constraints (open access fee, speed, quartile)",
     aHolder: "Paste your title and abstract (attach the paper)",
     bHolder: "e.g. no publication fee; decision within 4 months; Q1 or Q2",
     exA: "Event-aware next-day library visit forecasting with calendar features",
     exB: "No publication fee; Q1 or Q2; reasonable review time",
-    loop: "The audit says a problem cannot be fixed by writing? Go back to step 6 or 4. Submit only when the paper is strong and you have checked it yourself. You press submit, not the AI.",
+    loop: "If evidence or integrity checks fail, return to the relevant research stage. Confirm the journal’s current requirements and the claim–evidence record yourself. The author decides and submits, not the AI.",
     steps: [
       step("Find the best-fit journal", "search", "You get: 50 screened, 1 + 2 backups", "Aim for the best home for the paper, not the most prestigious name.",
         "Your final paper, and your journal list if you have one. Turn on web search.",
@@ -430,3 +431,4 @@ Prepare my submission package: cover letter (contribution and fit, no overclaimi
     ]
   }
 ];
+
