@@ -40,7 +40,7 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 
 | Step | Folder | What it does |
 |---|---|---|
-| Idea | [1- idea generation](<1- idea generation>) | Generate and screen diverse research ideas using ten brainstorming lenses ([Idea Discovery V6 ZIP](<1- idea generation/idea-discovery-v6.zip>); V5 retained) |
+| Idea | [1- idea generation](<1- idea generation>) | Evidence-grounded brainstorming, resource checks, and frozen-protocol verification ([Idea Discovery V7 ZIP](<1- idea generation/idea-discovery-v7.zip>); [V6 ZIP](<1- idea generation/idea-discovery-v6.zip>); V5 retained) |
 | Literature | [16-Paper-Finder-Search](<16-Paper-Finder-Search (Input 1 Paper + List of Your Favourite Journals )>) | Find papers from one seed paper and your preferred journals |
 | Code | [2- code generation](<2- code generation>) | Write and debug experiment code (Research Code Agent V5) |
 | Writing | [3- paper-writing](<3- paper-writing>) | Draft the manuscript, tables and results text (Paper Writing Agent V2) |
