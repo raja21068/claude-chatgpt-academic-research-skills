@@ -42,7 +42,7 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 |---|---|---|
 | Idea | [1- idea generation](<1- idea generation>) | Evidence-grounded brainstorming, resource checks, and frozen-protocol verification ([Idea Discovery V7 ZIP](<1- idea generation/idea-discovery-v7.zip>); [V6 ZIP](<1- idea generation/idea-discovery-v6.zip>); V5 retained) |
 | Literature | [16-Paper-Finder-Search](<16-Paper-Finder-Search (Input 1 Paper + List of Your Favourite Journals )>) | Find papers from one seed paper and your preferred journals |
-| Code | [2- code generation](<2- code generation>) | Write and debug experiment code (Research Code Agent V5) |
+| Code | [2- code generation](<2- code generation>) | Evidence-verified experiments, data integrity, ablation design and independent audit ([Research Code Agent V6 ZIP](<2- code generation/Research-Code-Agent-V6.zip>); [V5 ZIP](<2- code generation/research-code-agent-v5.zip>)) |
 | Writing | [3- paper-writing](<3- paper-writing>) | Evidence-grounded manuscript writing, reference verification, scientific charts and tables ([Paper Writing Agent V7 ZIP](<3- paper-writing/Paper-Writing-Agent-V7.zip>); [previous archive](<3- paper-writing/1.paper-writing-agent-V2.zip>)) |
 | Review | [4- academic-paper-reviewer](<4- academic-paper-reviewer>) | Beihang Referee agent and the senior-reviewer prompt |
 | Review | [20- Paper Review Agent](<20- Paper Review Agent>) | Beihang Referee guide and an example report |
@@ -71,6 +71,18 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 9. **Paper Figure Generation** — `/figure-spec`, `/paper-illustration-image2`
 10. **Proof Checker** — `/proof-checker`
 11. **Patent (Optional)** — `/patent-draft`
+
+## Research Code Agent V6
+
+[Download Research Code Agent V6](<2- code generation/Research-Code-Agent-V6.zip>) · [Previous V5](<2- code generation/research-code-agent-v5.zip>)
+
+V6 preserves the V5 code readiness and repository workflow and adds declared manifest leakage checks, claim-linked ablation and baseline design, frozen protocols, artifact verification, repeatability checks and fail-closed claim export.
+
+<p align="center">
+  <img src="2-%20code%20generation/research-code-v6-workflow.png" alt="Research Code Agent V6 workflow from research blueprint through data integrity, experimental design, execution and evidence verification" width="520">
+</p>
+
+**Validation:** 42 automated software tests passed (8 inherited, 34 new). Human scientific review and author approval are required; real-project performance has not been benchmarked. No additional paid API key is required for local checks.
 
 ## Paper Writing Agent V7
 
