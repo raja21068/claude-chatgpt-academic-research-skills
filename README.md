@@ -43,7 +43,7 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 | Idea | [1- idea generation](<1- idea generation>) | Evidence-grounded brainstorming, resource checks, and frozen-protocol verification ([Idea Discovery V7 ZIP](<1- idea generation/idea-discovery-v7.zip>); [V6 ZIP](<1- idea generation/idea-discovery-v6.zip>); V5 retained) |
 | Literature | [16-Paper-Finder-Search](<16-Paper-Finder-Search (Input 1 Paper + List of Your Favourite Journals )>) | Find papers from one seed paper and your preferred journals |
 | Code | [2- code generation](<2- code generation>) | Write and debug experiment code (Research Code Agent V5) |
-| Writing | [3- paper-writing](<3- paper-writing>) | Draft the manuscript, tables and results text (Paper Writing Agent V2) |
+| Writing | [3- paper-writing](<3- paper-writing>) | Evidence-grounded manuscript writing, reference verification, scientific charts and tables ([Paper Writing Agent V7 ZIP](<3- paper-writing/Paper-Writing-Agent-V7.zip>); [previous archive](<3- paper-writing/1.paper-writing-agent-V2.zip>)) |
 | Review | [4- academic-paper-reviewer](<4- academic-paper-reviewer>) | Beihang Referee agent and the senior-reviewer prompt |
 | Review | [20- Paper Review Agent](<20- Paper Review Agent>) | Beihang Referee guide and an example report |
 | Figures | [8-Paper-Figure-Generation](8-Paper-Figure-Generation) | Method diagrams, plots and paper illustrations |
@@ -69,6 +69,18 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 8. **Paper Figure Generation** — `/figure-spec`, `/paper-illustration-image2`
 9. **Proof Checker** — `/proof-checker`
 10. **Patent (Optional)** — `/patent-draft`
+
+## Paper Writing Agent V7
+
+[Download Paper Writing Agent V7](<3- paper-writing/Paper-Writing-Agent-V7.zip>)
+
+V7 retains the V6 writing workflow and adds reference metadata verification, reproducible scientific charts and tables, selective best-paper writing patterns, and evidence-linked quality checks. The package includes a visual README and an editable Mermaid workflow.
+
+<p align="center">
+  <img src="3-%20paper-writing/paper-writing-v7-workflow.png" alt="Paper Writing Agent V7 workflow: evidence, manuscript writing, scientific exhibits and quality checks" width="520">
+</p>
+
+**Validation:** 124 automated software tests passed (107 inherited, 17 new). Real-manuscript writing performance has not yet been benchmarked. No additional paid API key is required.
 
 ## ⚡ Quick start
 
