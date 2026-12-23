@@ -1,0 +1,20 @@
+test_duplicate_reply (test_revision_gate.TestGate.test_duplicate_reply) ... ok
+test_missing_comment_reply (test_revision_gate.TestGate.test_missing_comment_reply) ... ok
+test_missing_new_evidence (test_revision_gate.TestGate.test_missing_new_evidence) ... ok
+test_no_change_contradiction (test_revision_gate.TestGate.test_no_change_contradiction) ... ok
+test_open_item (test_revision_gate.TestGate.test_open_item) ... ok
+test_path_escape (test_revision_gate.TestGate.test_path_escape) ... ok
+test_placeholder_in_cover_letter (test_revision_gate.TestGate.test_placeholder_in_cover_letter) ... ok
+test_response_mismatch (test_revision_gate.TestGate.test_response_mismatch) ... ok
+test_review_tampered (test_revision_gate.TestGate.test_review_tampered) ... ok
+test_stale_evidence (test_revision_gate.TestGate.test_stale_evidence) ... ok
+test_stale_manuscript (test_revision_gate.TestGate.test_stale_manuscript) ... ok
+test_unmapped_change (test_revision_gate.TestGate.test_unmapped_change) ... ok
+test_unrecorded_author_review (test_revision_gate.TestGate.test_unrecorded_author_review) ... ok
+test_valid_record (test_revision_gate.TestGate.test_valid_record) ... ok
+test_wrong_quote (test_revision_gate.TestGate.test_wrong_quote) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.044s
+
+OK
