@@ -1,0 +1,15 @@
+....2026-12-23 21:55:06 | INFO     | Running inference on test set...
+2026-12-23 21:55:06 | INFO     | Inference completed in 0.00s (0.0min)
+2026-12-23 21:55:06 | INFO     | Running inference on test set...
+2026-12-23 21:55:06 | INFO     | Inference completed in 0.00s (0.0min)
+2026-12-23 21:55:06 | INFO     | Test metrics: {'accuracy': 0.5}
+2026-12-23 21:55:06 | INFO     | Results saved to /tmp/tmpypl1bcyt/results/raw/study_test_results.json
+......................................
+----------------------------------------------------------------------
+Ran 42 tests in 0.847s
+
+OK
+
+Metric                     Mean      ± Std        Min        Max  Seeds
+----------------------------------------------------------------------
+accuracy                 1.0000     0.0000     1.0000     1.0000      2
