@@ -46,6 +46,7 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 | Writing | [3- paper-writing](<3- paper-writing>) | Evidence-grounded manuscript writing, reference verification, scientific charts and tables ([Paper Writing Agent V7 ZIP](<3- paper-writing/Paper-Writing-Agent-V7.zip>); [previous archive](<3- paper-writing/1.paper-writing-agent-V2.zip>)) |
 | Review | [4- academic-paper-reviewer](<4- academic-paper-reviewer>) | Beihang Referee agent and the senior-reviewer prompt |
 | Review | [20- Paper Review Agent](<20- Paper Review Agent>) | Beihang Referee guide and an example report |
+| Revision | [24-Reviewer-Response-Agent](24-Reviewer-Response-Agent) | Reviewer Response Agent V1: point-by-point replies, revision closure and consistency ([V1 ZIP](24-Reviewer-Response-Agent/Reviewer-Response-Agent-V1.zip)) |
 | Figures | [8-Paper-Figure-Generation](8-Paper-Figure-Generation) | Method diagrams, plots and paper illustrations |
 | Proofs | [9-Proof-checker](9-Proof-checker) | Check and write mathematical proofs |
 | Poster | [5-paper-poster](5-paper-poster) | Turn a paper into a poster |
@@ -63,12 +64,13 @@ One prompt in, one finished output out: **a paper** (PDF, LaTeX, tables, figures
 2. **Code Generation** — `/experiment-bridge`, `/run-experiment`
 3. **Paper Writing** — `/paper-writing`, `/auto-paper-improvement-loop`
 4. **Academic Paper Review** — `/auto-review-loop`, `/proof-checker`
-5. **Paper Poster** — `/paper-poster`, `/paper-illustration-image2`
-6. **Paper Slides** — `/paper-slides`, `/slides-polish`
-7. **Grant Proposal** — `/grant-proposal`
-8. **Paper Figure Generation** — `/figure-spec`, `/paper-illustration-image2`
-9. **Proof Checker** — `/proof-checker`
-10. **Patent (Optional)** — `/patent-draft`
+5. **Revision** — [Reviewer Response Agent](24-Reviewer-Response-Agent) (`reviewer-response-agent`)
+6. **Paper Poster** — `/paper-poster`, `/paper-illustration-image2`
+7. **Paper Slides** — `/paper-slides`, `/slides-polish`
+8. **Grant Proposal** — `/grant-proposal`
+9. **Paper Figure Generation** — `/figure-spec`, `/paper-illustration-image2`
+10. **Proof Checker** — `/proof-checker`
+11. **Patent (Optional)** — `/patent-draft`
 
 ## Paper Writing Agent V7
 
