@@ -124,3 +124,11 @@ footer{border-top:1px solid var(--line);margin-top:34px;padding:26px 0 44px}
   .section-nav::-webkit-scrollbar{display:none}
   .section-nav a{white-space:nowrap;flex:0 0 auto}
 }
+/* ── one direct answer ── */
+.qa1-in{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:18px 48px;align-items:start}
+.qa1 .qa1-m h2{margin:0 0 12px}
+.qa1 p{margin:0;line-height:1.6}
+.qa1 dl{display:grid;gap:12px;margin:0;padding-left:24px;border-left:3px solid var(--accent)}
+.qa1 dt{font-weight:700}
+.qa1 dd{margin:2px 0 0;line-height:1.5;color:var(--muted)}
+@media(max-width:760px){.qa1-in{grid-template-columns:minmax(0,1fr)}.qa1 dl{padding-left:16px}}
